@@ -82,7 +82,7 @@ export default function AboutPage() {
             </div>
             <div className="about-split-copy">
               <p>I&apos;ve spent the last 5 years with founders and teams, running executive inboxes and calendars, coordinating global projects across timezones, researching and contacting thousands of prospects, and growing online stores through cleaner ads and a storefront that converts.</p>
-              <p>The common thread is organization. I like turning scattered tasks into clear routines, keeping information tidy, and making sure nothing slips through the cracks. When a task repeats often enough, I&apos;ll set up a simple automation, but only when it genuinely saves time.</p>
+              <p>The common thread is organization. I like turning scattered tasks into clear routines, keeping information tidy, and making sure nothing slips through the cracks. When a task repeats often enough, I&apos;ll set up a simple automation, and lately that means AI for the first pass on admin: reading invoices and receipts, drafting routine replies, tidying records. I check the output before it reaches a client or a live system.</p>
               <p>I work remotely from Nigeria with clients around the world, and I&apos;m comfortable adapting to your tools, your timezone, and the way your team already works.</p>
             </div>
           </div>

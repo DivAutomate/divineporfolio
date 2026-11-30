@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { siteUrl } from '@/lib/site'
 
-export const alt = 'Divine Jude — work off your plate, systems in place'
+export const alt = 'Divine Jude — virtual assistant services'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -51,7 +51,7 @@ export default async function OpengraphImage() {
 
         <div style={{ display: 'flex', flexDirection: 'column', borderTop: '1px solid #171817', paddingTop: 40 }}>
           <div style={{ display: 'flex', fontSize: 88, fontWeight: 500, lineHeight: 1.02, letterSpacing: -4.5 }}>
-            Work off your plate.
+            Virtual Assistant
           </div>
           <div
             style={{
@@ -63,7 +63,7 @@ export default async function OpengraphImage() {
               letterSpacing: -1,
             }}
           >
-            Systems in place.
+            Services.
           </div>
         </div>
 

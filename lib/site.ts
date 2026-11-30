@@ -29,7 +29,7 @@ export const projects: Project[] = [
     slug: 'executive-support',
     title: 'Executive & Virtual Support',
     category: 'Executive assistance · Personal administration',
-    description: 'A support framework that cut a leader’s daily inbox time from 3 hours to 45 minutes and gave back 25% of their week.',
+    description: 'An AI-assisted support system that cut a leader’s daily inbox time from 3 hours to 45 minutes and gave back 25% of their week.',
     tags: ['Inbox & calendar', 'Travel', 'Reporting'],
     image: '/images/covers/executive-support.webp',
     imageAlt: 'Illustration of a weekly calendar, envelope, travel ticket, and checklist',
@@ -98,12 +98,12 @@ export const projects: Project[] = [
 ]
 
 export const services = [
-  { title: 'Executive & virtual assistance', text: 'Inbox and calendar management, travel, research, and follow-ups that protect your time.' },
+  { title: 'Executive & virtual assistance', text: 'Inbox, calendar, travel and web research support, with AI drafting and summarising the repetitive work and a person checking every send.' },
   { title: 'Project coordination', text: 'Clear timelines, task boards, vendor handoffs, and status updates that keep delivery on track.' },
   { title: 'Lead generation', text: 'Targeted prospect research, verified lists, and personal outreach that fills your pipeline.' },
   { title: 'E-commerce growth', text: 'Store upkeep, product pages, email flows, and ad management that turn visits into repeat sales.' },
-  { title: 'Data & reporting', text: 'Clean spreadsheets, tidy CRMs, and simple dashboards, so decisions start from accurate numbers.' },
-  { title: 'Workflow automation', text: 'Practical automations for repetitive tasks, used only where they genuinely save time.' },
+  { title: 'Data & reporting', text: 'Data entry and clean-up for spreadsheets, CRM records, invoices and receipts, plus simple dashboards, so decisions start from accurate numbers.' },
+  { title: 'Workflow automation', text: 'Practical automations for repetitive admin, used only where they save time and reviewed before anything touches live records.' },
 ]
 
 export const stats = [
