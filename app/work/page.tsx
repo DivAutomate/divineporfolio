@@ -19,7 +19,7 @@ export default function WorkPage() {
         <header className="page-hero container">
           <p className="label">Portfolio</p>
           <h1>Selected <em>work.</em></h1>
-          <p className="lead">Real projects across executive support, project coordination, lead generation, e-commerce growth, and operations. Each one started with a messy problem and ended with a system the team could rely on.</p>
+          <p className="lead">Real projects across executive support, project coordination, lead generation, e-commerce growth, data clean-up and AI-assisted operations. Each one started with a messy problem and ended with a system the team could rely on.</p>
         </header>
 
         <section className="container section-tight" aria-label="Case studies">
