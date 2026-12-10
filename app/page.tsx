@@ -26,7 +26,7 @@ export default function Page() {
               <div className="btn-row">
                 <Link className="btn btn-primary" href="/contact">Start a conversation <ArrowUpRight size={16} aria-hidden="true" /></Link>
                 <Link className="btn btn-secondary" href="/work">See my work</Link>
-                <a className="btn btn-secondary" href="/divine-jude-cv.pdf" download="Divine-Jude-CV.pdf">
+                <a className="btn btn-secondary" href="/divine-jude-cv.pdf" download="Divine-Jude-CV.pdf" target="_blank" rel="noreferrer">
                   Download CV <Download size={16} aria-hidden="true" />
                   <span className="sr-only"> (PDF)</span>
                 </a>
