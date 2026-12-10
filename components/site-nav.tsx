@@ -72,7 +72,7 @@ export function SiteNav() {
               {link.label}
             </Link>
           ))}
-          <a className="nav-download" href="/divine-jude-cv.pdf" download="Divine-Jude-CV.pdf" target="_blank" rel="noreferrer" onClick={closeMenu}>
+          <a className="nav-download" href="/divine-jude-cv.pdf" type="application/pdf" target="_blank" rel="noreferrer" onClick={closeMenu}>
             CV <Download size={14} aria-hidden="true" />
             <span className="sr-only"> (PDF download)</span>
           </a>
