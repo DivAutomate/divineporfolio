@@ -7,7 +7,7 @@ import { projects } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'Work',
-  description: 'Case studies in executive support, project management, lead generation, e-commerce, and operations by Divine Jude.',
+  description: 'Case studies in executive support, AI automation, project coordination, lead generation and e-commerce by Divine Jude.',
   alternates: { canonical: '/work' },
 }
 
@@ -19,7 +19,7 @@ export default function WorkPage() {
         <header className="page-hero container">
           <p className="label">Portfolio</p>
           <h1>Selected <em>work.</em></h1>
-          <p className="lead">Real projects across executive support, project coordination, lead generation, e-commerce growth, data clean-up and AI-assisted operations. Each one started with a messy problem and ended with a system the team could rely on.</p>
+          <p className="lead">Real projects across executive support, AI automation, project coordination, lead generation, e-commerce growth and data clean-up. Each one started with a messy problem and ended with a system the team could rely on.</p>
         </header>
 
         <section className="container section-tight" aria-label="Case studies">

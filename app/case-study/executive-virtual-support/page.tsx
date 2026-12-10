@@ -6,7 +6,7 @@ import { SiteFooter } from '@/components/site-footer'
 import { ZoomableFigure } from '@/components/zoomable-figure'
 
 export const metadata: Metadata = {
-  title: 'Executive & Virtual Support Case Study',
+  title: 'Executive Support Case Study',
   description: 'How I ran the inbox, calendar, travel, personal admin and weekly reporting for a General Manager at Prima Corporation Ltd.',
   alternates: { canonical: '/case-study/executive-virtual-support' },
 }

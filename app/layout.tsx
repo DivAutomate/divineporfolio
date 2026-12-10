@@ -33,10 +33,10 @@ const instrumentSerif = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Divine Jude — Virtual Assistant & Operations Partner',
+    default: 'Divine Jude | AI-Powered Executive Assistant',
     template: '%s | Divine Jude',
   },
-  description: 'Divine Jude is a virtual assistant and operations partner offering executive support, project coordination, lead generation, and e-commerce growth for busy teams.',
+  description: 'Divine Jude works as an AI-powered executive assistant for founders and small teams. Inbox, calendar, projects and research, with AI and n8n automations behind the work.',
   metadataBase: new URL(siteUrl),
   authors: [{ name: 'Divine Jude' }],
   creator: 'Divine Jude',
@@ -44,8 +44,8 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Divine Jude — Virtual Assistant & Operations Partner',
-    description: 'Executive and virtual assistance, project coordination, lead generation, and e-commerce support for busy teams.',
+    title: 'Divine Jude | AI-Powered Executive Assistant',
+    description: 'Executive support for founders, run on AI and n8n automations.',
     url: '/',
     siteName: 'Divine Jude',
     locale: 'en_US',
@@ -53,8 +53,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Divine Jude — Virtual Assistant & Operations Partner',
-    description: 'Executive and virtual assistance, project coordination, lead generation, and e-commerce support for busy teams.',
+    title: 'Divine Jude | AI-Powered Executive Assistant',
+    description: 'Executive support for founders, run on AI and n8n automations.',
   },
   icons: {
     icon: [
@@ -93,16 +93,16 @@ export default function RootLayout({
     name: site.name,
     url: siteUrl,
     image: `${siteUrl}${site.portrait}`,
-    jobTitle: 'Virtual Assistant & Operations Partner',
+    jobTitle: 'AI-Powered Executive Assistant',
     email: `mailto:${site.email}`,
     address: { '@type': 'PostalAddress', addressCountry: 'NG' },
     sameAs: site.socials.map((social) => social.href),
     knowsAbout: [
-      'Executive assistance',
+      'Executive support',
+      'AI and workflow automation',
       'Project coordination',
       'Lead generation',
       'E-commerce operations',
-      'Workflow automation',
     ],
   }
 

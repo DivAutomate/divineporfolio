@@ -16,13 +16,13 @@ export default function Page() {
       <main id="main-content">
         <section className="hero container" aria-labelledby="hero-title">
           <div className="hero-eyebrow label">
-            <span>Virtual assistant · Operations partner</span>
+            <span>AI-powered executive assistant</span>
             <span>{site.location}</span>
           </div>
           <div className="hero-grid">
             <div>
-              <h1 id="hero-title">Virtual Assistant <em>Services.</em></h1>
-              <p className="hero-lead">I&apos;m Divine, an operations partner for founders and small teams. I run executive support, web research, data entry and clean-up, project coordination and lead generation, then set up AI-assisted systems so routine admin moves faster while a person still checks the parts that matter.</p>
+              <h1 id="hero-title">Your AI-powered <em>executive assistant.</em></h1>
+              <p className="hero-lead">I run the week for founders and small teams: inbox, calendar, travel, projects and research. Then I build the AI and n8n automations behind it, so the admin that repeats gets routed, logged and reported instead of landing back on your desk.</p>
               <div className="btn-row">
                 <Link className="btn btn-primary" href="/contact">Start a conversation <ArrowUpRight size={16} aria-hidden="true" /></Link>
                 <Link className="btn btn-secondary" href="/work">See my work</Link>
@@ -90,8 +90,8 @@ export default function Page() {
             <div className="about-split-copy">
               <p className="label">About me</p>
               <h2 id="about-title">Calm, organized, and <em>easy to work with.</em></h2>
-              <p>I help founders, executives, and small teams turn scattered tasks into clear routines. Some weeks that means running an inbox. Other weeks it means coordinating vendors, researching prospects, or fixing a store&apos;s product pages.</p>
-              <p>Whatever the task, the goal is the same: fewer loose ends, clearer handoffs, and more time for the work only you can do.</p>
+              <p>I work as an AI-powered executive assistant for founders and small teams. Most of the week is invisible: the inbox stays answered, the calendar holds, travel gets booked, and the follow-ups actually happen.</p>
+              <p>Behind that sits a working stack of AI and n8n automations. The admin that repeats gets routed, logged and reported, so it stops landing back on your desk.</p>
               <Link className="text-link" href="/about">More about me <ArrowUpRight size={15} aria-hidden="true" /></Link>
             </div>
           </div>

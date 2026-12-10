@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { siteUrl } from '@/lib/site'
 
-export const alt = 'Divine Jude — virtual assistant services'
+export const alt = 'Divine Jude | AI-powered executive assistant'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -45,25 +45,25 @@ export default async function OpengraphImage() {
               color: '#5f615b',
             }}
           >
-            Virtual assistant · Operations partner
+            AI-powered executive assistant
           </div>
         </div>
 
         <div style={{ display: 'flex', flexDirection: 'column', borderTop: '1px solid #171817', paddingTop: 40 }}>
           <div style={{ display: 'flex', fontSize: 88, fontWeight: 500, lineHeight: 1.02, letterSpacing: -4.5 }}>
-            Virtual Assistant
+            AI-powered
           </div>
           <div
             style={{
               display: 'flex',
               fontFamily: 'Instrument Serif',
               fontStyle: 'italic',
-              fontSize: 96,
+              fontSize: 86,
               lineHeight: 1.05,
               letterSpacing: -1,
             }}
           >
-            Services.
+            executive assistant.
           </div>
         </div>
 
@@ -95,7 +95,7 @@ export default async function OpengraphImage() {
               Executive support
             </div>
             <div style={{ display: 'flex', background: '#ebeae4', borderRadius: 999, padding: '8px 16px' }}>
-              Project coordination
+              AI automation
             </div>
             <div style={{ display: 'flex', background: '#ebeae4', borderRadius: 999, padding: '8px 16px' }}>
               Lead generation

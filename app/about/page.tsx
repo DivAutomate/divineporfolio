@@ -6,7 +6,7 @@ import { services, site } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Divine Jude is a virtual assistant and operations partner helping busy teams with executive support, project coordination, lead generation, and e-commerce growth.',
+  description: 'Divine Jude is an AI-powered executive assistant for founders and small teams, covering inbox, calendar, projects, research and the AI automations behind the work.',
   alternates: { canonical: '/about' },
 }
 
@@ -17,10 +17,10 @@ const principles = [
 ]
 
 const experience = [
-  { period: 'Project management', role: 'Project & operations coordinator', text: 'Ran 100+ multilingual projects at once for a global language services provider, across vendors, teams, and three timezones.' },
   { period: 'Executive support', role: 'Executive & personal assistant', text: 'Managed the inbox, calendar, travel, personal administration, and weekly reporting for a manufacturing General Manager.' },
-  { period: 'E-commerce', role: 'Shopify e-commerce & performance marketing', text: 'Grew a small artisan brand’s online sales and ad returns while handling day-to-day store administration.' },
   { period: 'Automation & outreach', role: 'Lead generation, CRM automation & invoice processing', text: 'Built Sales Navigator and Apollo outreach pipelines that turned 1,975+ prospects into 231 replies and 3 clients, moved a nationwide collector\'s 90,000+ kitchens from manual dispatch onto CRM routing, and cut invoice processing from 40 minutes to under 10.' },
+  { period: 'Project management', role: 'Project & operations coordinator', text: 'Ran 100+ multilingual projects at once for a global language services provider, across vendors, teams, and three timezones.' },
+  { period: 'E-commerce', role: 'Shopify e-commerce & performance marketing', text: 'Grew a small artisan brand’s online sales and ad returns while handling day-to-day store administration.' },
 ]
 
 const tools = [
@@ -71,8 +71,8 @@ export default function AboutPage() {
       <main id="main-content">
         <header className="page-hero container">
           <p className="label">About me</p>
-          <h1>Hi, I&apos;m <em>Divine.</em></h1>
-          <p className="lead">A virtual assistant and operations partner for founders, executives, and small teams who have more to do than hours to do it in.</p>
+          <h1>An AI-powered <em>executive assistant.</em></h1>
+          <p className="lead">I run the week for founders and small teams: inbox, calendar, travel, projects and research, with AI and n8n systems handling the repeatable admin behind it.</p>
         </header>
 
         <section className="container" aria-label="Profile">
@@ -81,9 +81,9 @@ export default function AboutPage() {
               <img src={site.portrait} alt="Divine Jude in a white shirt, looking to the side" width={300} height={300} />
             </div>
             <div className="about-split-copy">
-              <p>I&apos;ve spent the last 5 years with founders and teams, running executive inboxes and calendars, coordinating global projects across timezones, researching and contacting thousands of prospects, and growing online stores through cleaner ads and a storefront that converts.</p>
-              <p>The common thread is organization. I like turning scattered tasks into clear routines, keeping information tidy, and making sure nothing slips through the cracks. When a task repeats often enough, I&apos;ll set up a simple automation, and lately that means AI for the first pass on admin: reading invoices and receipts, drafting routine replies, tidying records. I check the output before it reaches a client or a live system.</p>
-              <p>I work remotely from Nigeria with clients around the world, and I&apos;m comfortable adapting to your tools, your timezone, and the way your team already works.</p>
+              <p>I work as an AI-powered executive assistant for founders and small teams. Most of the job is invisible: the inbox stays answered, the calendar holds, the travel works, the notes get written, and the follow-up actually happens.</p>
+              <p>The other half is the systems behind it. I map where the admin repeats, then build the AI and n8n pipelines that route it, log it and report it. Five years of that work has covered executive support, global project coordination, outbound research, e-commerce and back-office admin.</p>
+              <p>I work remotely from Nigeria, adapt to your tools and timezone, and check the output before anything reaches a client or a live system.</p>
             </div>
           </div>
         </section>

@@ -27,9 +27,9 @@ export type Project = {
 export const projects: Project[] = [
   {
     slug: 'executive-support',
-    title: 'Executive & Virtual Support',
+    title: 'Executive Support',
     category: 'Executive assistance · Personal administration',
-    description: 'An AI-assisted support system that cut a leader’s daily inbox time from 3 hours to 45 minutes and gave back 25% of their week.',
+    description: 'An AI-powered support system that cut a leader’s daily inbox time from 3 hours to 45 minutes and gave back 25% of their week.',
     tags: ['Inbox & calendar', 'Travel', 'Reporting'],
     image: '/images/covers/executive-support.webp',
     imageAlt: 'Illustration of a weekly calendar, envelope, travel ticket, and checklist',
@@ -98,12 +98,12 @@ export const projects: Project[] = [
 ]
 
 export const services = [
-  { title: 'Executive & virtual assistance', text: 'Inbox, calendar, travel and web research support, with AI drafting and summarising the repetitive work and a person checking every send.' },
+  { title: 'Executive support', text: 'Inbox, calendar, travel, research and the follow-ups that decide whether things move, with AI drafting and summarising the repeatable work and a person checking every send.' },
+  { title: 'AI & workflow automation', text: 'Practical n8n and AI pipelines for repetitive admin: routing, extraction, reporting and the handoffs in between, reviewed before anything touches live records.' },
   { title: 'Project coordination', text: 'Clear timelines, task boards, vendor handoffs, and status updates that keep delivery on track.' },
   { title: 'Lead generation', text: 'Targeted prospect research, verified lists, and personal outreach that fills your pipeline.' },
   { title: 'E-commerce growth', text: 'Store upkeep, product pages, email flows, and ad management that turn visits into repeat sales.' },
   { title: 'Data & reporting', text: 'Data entry and clean-up for spreadsheets, CRM records, invoices and receipts, plus simple dashboards, so decisions start from accurate numbers.' },
-  { title: 'Workflow automation', text: 'Practical automations for repetitive admin, used only where they save time and reviewed before anything touches live records.' },
 ]
 
 export const stats = [
