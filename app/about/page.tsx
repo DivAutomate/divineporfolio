@@ -6,7 +6,7 @@ import { services, site } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Divine Jude is an AI-powered executive assistant for founders and small teams, covering inbox, calendar, projects, research and the AI automations behind the work.',
+  description: 'Divine Jude is an AI-powered virtual assistant for founders and small teams, covering inbox, calendar, projects, research and the AI automations behind the work.',
   alternates: { canonical: '/about' },
 }
 
@@ -71,7 +71,7 @@ export default function AboutPage() {
       <main id="main-content">
         <header className="page-hero container">
           <p className="label">About me</p>
-          <h1>An AI-powered <em>executive assistant.</em></h1>
+          <h1>An AI-powered <em>virtual assistant.</em></h1>
           <p className="lead">I run the week for founders and small teams: inbox, calendar, travel, projects and research, with AI and n8n systems handling the repeatable admin behind it.</p>
         </header>
 
@@ -81,7 +81,7 @@ export default function AboutPage() {
               <img src={site.portrait} alt="Divine Jude in a white shirt, looking to the side" width={300} height={300} />
             </div>
             <div className="about-split-copy">
-              <p>I work as an AI-powered executive assistant for founders and small teams. Most of the job is invisible: the inbox stays answered, the calendar holds, the travel works, the notes get written, and the follow-up actually happens.</p>
+              <p>I work as an AI-powered virtual assistant for founders and small teams. Most of the job is invisible: the inbox stays answered, the calendar holds, the travel works, the notes get written, and the follow-up actually happens.</p>
               <p>The other half is the systems behind it. I map where the admin repeats, then build the AI and n8n pipelines that route it, log it and report it. Five years of that work has covered executive support, global project coordination, outbound research, e-commerce and back-office admin.</p>
               <p>I work remotely from Nigeria, adapt to your tools and timezone, and check the output before anything reaches a client or a live system.</p>
             </div>

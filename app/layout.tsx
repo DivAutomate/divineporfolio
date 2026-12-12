@@ -33,10 +33,10 @@ const instrumentSerif = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: 'Divine Jude | AI-Powered Executive Assistant',
+    default: 'Divine Jude | AI-Powered Virtual Assistant',
     template: '%s | Divine Jude',
   },
-  description: 'Divine Jude works as an AI-powered executive assistant for founders and small teams. Inbox, calendar, projects and research, with AI and n8n automations behind the work.',
+  description: 'Divine Jude works as an AI-powered virtual assistant for founders and small teams. Inbox, calendar, projects and research, with AI and n8n automations behind the work.',
   metadataBase: new URL(siteUrl),
   authors: [{ name: 'Divine Jude' }],
   creator: 'Divine Jude',
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Divine Jude | AI-Powered Executive Assistant',
+    title: 'Divine Jude | AI-Powered Virtual Assistant',
     description: 'Executive support for founders, run on AI and n8n automations.',
     url: '/',
     siteName: 'Divine Jude',
@@ -53,7 +53,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Divine Jude | AI-Powered Executive Assistant',
+    title: 'Divine Jude | AI-Powered Virtual Assistant',
     description: 'Executive support for founders, run on AI and n8n automations.',
   },
   icons: {
@@ -93,7 +93,7 @@ export default function RootLayout({
     name: site.name,
     url: siteUrl,
     image: `${siteUrl}${site.portrait}`,
-    jobTitle: 'AI-Powered Executive Assistant',
+    jobTitle: 'AI-Powered Virtual Assistant',
     email: `mailto:${site.email}`,
     address: { '@type': 'PostalAddress', addressCountry: 'NG' },
     sameAs: site.socials.map((social) => social.href),

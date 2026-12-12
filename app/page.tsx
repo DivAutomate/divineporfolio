@@ -16,13 +16,13 @@ export default function Page() {
       <main id="main-content">
         <section className="hero container" aria-labelledby="hero-title">
           <div className="hero-eyebrow label">
-            <span>AI-powered executive assistant</span>
+            <span>AI-powered virtual assistant</span>
             <span>{site.location}</span>
           </div>
           <div className="hero-grid">
             <div>
-              <h1 id="hero-title">Your AI-powered <em>executive assistant.</em></h1>
-              <p className="hero-lead">I run the week for founders and small teams: inbox, calendar, travel, projects and research. Then I build the AI and n8n automations behind it, so the admin that repeats gets routed, logged and reported instead of landing back on your desk.</p>
+              <h1 id="hero-title">Your AI-powered <em>virtual assistant.</em></h1>
+              <p className="hero-lead">Every new customer, hire or project adds admin, and most of it still lands on the founder. I run the week for founders and small teams: inbox, calendar, travel, projects and research. Then I build the AI and n8n automations behind it, so the admin that repeats gets routed, logged and reported instead of landing back on your desk.</p>
               <div className="btn-row">
                 <Link className="btn btn-primary" href="/contact">Start a conversation <ArrowUpRight size={16} aria-hidden="true" /></Link>
                 <Link className="btn btn-secondary" href="/work">See my work</Link>
@@ -90,7 +90,7 @@ export default function Page() {
             <div className="about-split-copy">
               <p className="label">About me</p>
               <h2 id="about-title">Calm, organized, and <em>easy to work with.</em></h2>
-              <p>I work as an AI-powered executive assistant for founders and small teams. Most of the week is invisible: the inbox stays answered, the calendar holds, travel gets booked, and the follow-ups actually happen.</p>
+              <p>I work as an AI-powered virtual assistant for founders and small teams. Most of the week is invisible: the inbox stays answered, the calendar holds, travel gets booked, and the follow-ups actually happen.</p>
               <p>Behind that sits a working stack of AI and n8n automations. The admin that repeats gets routed, logged and reported, so it stops landing back on your desk.</p>
               <Link className="text-link" href="/about">More about me <ArrowUpRight size={15} aria-hidden="true" /></Link>
             </div>

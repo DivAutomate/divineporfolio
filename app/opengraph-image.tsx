@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import { siteUrl } from '@/lib/site'
 
-export const alt = 'Divine Jude | AI-powered executive assistant'
+export const alt = 'Divine Jude | AI-powered virtual assistant'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
@@ -45,7 +45,7 @@ export default async function OpengraphImage() {
               color: '#5f615b',
             }}
           >
-            AI-powered executive assistant
+            AI-powered virtual assistant
           </div>
         </div>
 
@@ -63,7 +63,7 @@ export default async function OpengraphImage() {
               letterSpacing: -1,
             }}
           >
-            executive assistant.
+            virtual assistant.
           </div>
         </div>
 
