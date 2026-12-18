@@ -27,7 +27,7 @@ export default function ContactPage() {
           <p className="label">Contact</p>
           <h1>Let&apos;s make your week <em>lighter.</em></h1>
           <p className="lead">Tell me a little about your business and what you&apos;d like to hand off. I&apos;ll reply within one working day.</p>
-          <p className="contact-proof">Recently: a leader&apos;s inbox went from 3 hours a day to 45 minutes. <Link href="/case-study/executive-virtual-support">See how</Link>.</p>
+          <p className="contact-proof">Recently: A/B testing raised a studio&apos;s email open rates by 22%, and a new lead scoring model improved conversion efficiency by 18%. <Link href="/case-study/windwire">See how</Link>.</p>
         </header>
 
         <section className="contact-section section-tight">
@@ -71,7 +71,7 @@ export default function ContactPage() {
                 </label>
                 <label>
                   <span className="label">What do you need help with?</span>
-                  <textarea name="message" rows={5} placeholder="Inbox and calendar support, a project to coordinate, a lead list to build..." required />
+                  <textarea name="message" rows={5} placeholder="Inbox and calendar support, a project to coordinate, a CRM or outbound system to improve..." required />
                   <ValidationError className="field-error" prefix="Message" field="message" errors={state.errors} />
                 </label>
                 <button className="btn btn-primary" type="submit" disabled={state.submitting}>
