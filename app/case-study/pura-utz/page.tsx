@@ -5,40 +5,40 @@ import { CtaSection } from '@/components/cta-section'
 import { SiteFooter } from '@/components/site-footer'
 
 export const metadata: Metadata = {
-  title: 'E-Commerce Growth Case Study',
-  description: 'How a rebuilt Shopify storefront and a cleaner ad account doubled online revenue for a small artisan jewelry brand.',
+  title: 'E-Commerce Case Study',
+  description: 'How A/B testing, a new payment gateway and ERP integration raised average order value by 12%, cut cart abandonment by 22% and reduced support tickets by 30% for a small jewelry brand.',
   alternates: { canonical: '/case-study/pura-utz' },
 }
 
 const frameworks = [
   {
     number: '01',
-    title: 'Make the store easier to buy from',
-    eyebrow: 'Storefront and repeat buyers',
+    title: 'Make the product and pricing work harder',
+    eyebrow: 'Storefront testing and analytics',
     items: [
-      ['Post-purchase emails', 'I set up automated emails after each order and built landing pages that matched where each customer came from, so a first-time buyer had a reason to come back.'],
-      ['Collections people can follow', 'Dozens of product categories had never been mapped. I rebuilt them as clean, linked collections, so a shopper who liked one piece could find the next one without hunting.'],
-      ['Early ad tests', 'I ran the first Google Shopping and Instagram tests with broad audiences. On a small budget, that kept the cost per acquisition low instead of spending on narrow guesses.'],
+      ['A/B tests on product pages', 'I implemented A/B testing protocols for product descriptions and pricing. The tests improved user engagement and increased average order value by 12%.'],
+      ['Customer journey analytics', 'I integrated third-party analytics tools to track customer journey metrics, so marketing adjustments were based on how shoppers actually moved through the store.'],
+      ['Site speed', 'I monitored site speed with Google PageSpeed Insights and optimized performance, improving the user experience and lowering bounce rates.'],
     ],
   },
   {
     number: '02',
-    title: 'Make mobile shopping faster',
-    eyebrow: 'Page speed and product pages',
+    title: 'Take friction out of checkout and support',
+    eyebrow: 'Payments and customer service',
     items: [
-      ['Image weight', 'Product photos were heavy enough that mobile pages crawled. I compressed over 1,200 product images, and the storefront started loading at a normal speed.'],
-      ['Variant cleanup', 'Every product had many variants, and each one repeated the same photos and copy. I rebuilt those pages so shoppers saw one clear product with its options, not a wall of near-identical listings.'],
-      ['Checkout friction', 'I mapped the path from product page to payment and tightened the steps where buyers were dropping off. Cart abandonment came down from 68% to 53%.'],
+      ['A new payment gateway', 'I spearheaded the integration of a new payment gateway, reducing checkout friction and decreasing cart abandonment rates by 22%.'],
+      ['Chatbot support', 'I implemented chatbot support on the e-commerce platform to speed up customer service responses and reduce support tickets by 30%.'],
+      ['Clearer buying experience', 'The combination made it easier for first-time buyers to complete an order and get answers without waiting.'],
     ],
   },
   {
     number: '03',
-    title: 'Rebuild the ads, then keep the store moving',
-    eyebrow: 'Paid media and store admin',
+    title: 'Connect inventory and fulfilment',
+    eyebrow: 'Supply chain and ERP integration',
     items: [
-      ['Campaign structure', 'The Meta account was a pile of boosted posts. I rebuilt it into one consolidated campaign budget structure so spend went to the ads that were actually selling.'],
-      ['Creative and retargeting', 'I ran customer-made content at the top of the funnel, and connected the Shopify product feed to Advantage+ catalog ads so visitors saw the products they had already looked at.'],
-      ['Daily store admin', 'I handled front-end changes: theme tweaks, seasonal banners made in Canva, and staging each new product drop.'],
+      ['Inventory sync', 'I collaborated with supply chain teams to synchronize inventory updates with the e-commerce platform, reducing stockouts and improving customer satisfaction.'],
+      ['ERP integration', 'I streamlined order fulfillment workflows through ERP integration, cutting processing time by 25% and improving delivery accuracy.'],
+      ['One flow from order to delivery', 'Inventory, orders and fulfilment updates moved together instead of being reconciled by hand.'],
     ],
   },
 ]
@@ -59,9 +59,9 @@ export default function PuraUtzCaseStudy() {
       <main id="main-content" className="ai-case-study support-case-study pura-case-study">
 
       <header className="ai-case-hero">
-        <p className="ai-kicker">Case study · e-commerce growth</p>
-        <h1>A small jewelry brand, rebuilt to sell <em>on repeat.</em></h1>
-        <p className="ai-lead">Pura Utz makes hand-beaded glass jewelry with a collective of Mayan artisans in Guatemala. A team of one or two handled design, production and community work, so the store always came last. I took over the storefront, paid ads and daily admin, and rebuilt the buying experience from the first product page to the second order.</p>
+        <p className="ai-kicker">Case study · e-commerce operations</p>
+        <h1>A small jewelry brand, built to sell <em>and fulfil smoothly.</em></h1>
+        <p className="ai-lead">Pura Utz makes hand-beaded glass jewelry with a collective of Mayan artisans in Guatemala. A small team handled design, production and community work, so the store always came last. As E-commerce Specialist, I tested product pages, fixed checkout and fulfilment, connected inventory and added support tools that took the pressure off the team.</p>
       </header>
 
       <section id="overview" className="ai-summary ai-section">
@@ -70,17 +70,18 @@ export default function PuraUtzCaseStudy() {
           <p><strong>Brand:</strong> Pura Utz</p>
           <p><strong>Platform:</strong> Shopify</p>
           <p><strong>Niche:</strong> Hand-beaded glass jewelry and accessories</p>
-          <p>I worked with the brand in two stages. First I fixed the store basics: collections, checkout and repeat buyers. Then I rebuilt the ad account that was supposed to be driving sales. Online revenue doubled, Meta ads went from losing money to a 3.5x return, and conversion moved from 1.8% to 2.9%.</p>
+          <p>I worked across the storefront, checkout, supply chain and customer service. Average order value rose 12%, cart abandonment fell 22%, order processing time dropped 25% and support tickets fell 30%.</p>
         </div>
       </section>
 
       <section id="challenge" className="ai-section pura-longform">
         <p className="ai-label">The challenge</p>
         <div className="ai-copy">
-          <p>With a team this small, the store was always the last thing on the list. Two problems stood out at different stages.</p>
+          <p>With a team this small, the store was always the last thing on the list. Orders came in, but several leaks sat between a visitor landing on the site and a package leaving the door.</p>
           <ul>
-            <li><strong>The basics:</strong> Collections were unorganized, checkout was leaking buyers, and marketing was a set of scattered social posts that never turned into steady monthly orders.</li>
-            <li><strong>The catalog:</strong> Every product had many variants, and the photos were so heavy that mobile pages crawled. Browsing felt like work.</li>
+            <li><strong>On the storefront:</strong> Product descriptions and pricing had never been tested, and customer journey data was not being tracked in one place.</li>
+            <li><strong>At checkout:</strong> Payment friction was pushing buyers away, and common questions piled up as support tickets.</li>
+            <li><strong>Behind the scenes:</strong> Inventory updates were not reliably synced, order processing was slow and the site could be faster on mobile.</li>
           </ul>
         </div>
       </section>
@@ -94,11 +95,11 @@ export default function PuraUtzCaseStudy() {
         </div>
       </section>
 
-      <section id="results" className="ai-results ai-section"><p className="ai-label">The results &amp; performance metrics</p><div className="pura-table-wrap"><table><thead><tr><th>Metric</th><th>Before</th><th>After</th><th>Net Impact</th></tr></thead><tbody><tr><td>Online Store Revenue</td><td>Baseline</td><td>2x Baseline</td><td>+100%</td></tr><tr><td>Meta Blended ROAS</td><td>Below 1.1x (Losing Money)</td><td>3.5x Sustained ROAS</td><td>Profitable at Scale</td></tr><tr><td>E-Commerce Conversion Rate</td><td>1.8%</td><td>2.9%</td><td>+1.1 Points</td></tr><tr><td>Cart Abandonment Rate</td><td>68%</td><td>53%</td><td>15 Points Recovered</td></tr></tbody></table></div></section>
+      <section id="results" className="ai-results ai-section"><p className="ai-label">The results &amp; performance metrics</p><div className="pura-table-wrap"><table><thead><tr><th>Metric</th><th>Result</th><th>What drove it</th></tr></thead><tbody><tr><td>Average order value</td><td>+12%</td><td>A/B testing on product descriptions and pricing</td></tr><tr><td>Cart abandonment rate</td><td>-22%</td><td>A new payment gateway that reduced checkout friction</td></tr><tr><td>Order processing time</td><td>-25%</td><td>ERP integration that streamlined fulfilment workflows</td></tr><tr><td>Support tickets</td><td>-30%</td><td>Chatbot support on the e-commerce platform</td></tr><tr><td>Stockouts</td><td>Reduced</td><td>Inventory updates synced with the e-commerce platform</td></tr><tr><td>Site speed</td><td>Improved</td><td>Monitoring and optimization with Google PageSpeed Insights</td></tr></tbody></table></div></section>
 
-      <section id="takeaways" className="ai-section pura-longform"><p className="ai-label">Key takeaways</p><div className="ai-copy"><ol><li><strong>The second order is the cheapest revenue.</strong> Post-purchase emails and landing pages that matched where each buyer came from did more for the month than any single campaign.</li><li><strong>Ads only worked once the store did.</strong> Rebuilding the storefront first meant the new campaign structure had something to scale. ROAS went from below 1.1x to 3.5x.</li><li><strong>One owner for the whole buying journey.</strong> Email, ads and store layout sat with one person, so a fix in one place did not get undone in another. That freed the founding team to put their time into the artisan network.</li></ol></div></section>
+      <section id="takeaways" className="ai-section pura-longform"><p className="ai-label">Key takeaways</p><div className="ai-copy"><ol><li><strong>Test before you redesign.</strong> A/B testing product descriptions and pricing lifted average order value by 12% without needing a full store rebuild.</li><li><strong>Checkout friction is measurable.</strong> A new payment gateway cut cart abandonment by 22%. Small changes at the point of payment paid off immediately.</li><li><strong>Connect the back office.</strong> Syncing inventory and integrating ERP systems reduced stockouts and cut processing time by 25%.</li><li><strong>Take repeat questions off the team.</strong> Chatbot support reduced support tickets by 30% and sped up response times.</li></ol></div></section>
 
-      <section className="ai-section pura-tools"><p className="ai-label">Tools used</p><div className="ai-copy"><ul><li><strong>E-Commerce Platform:</strong> Shopify (Liquid Theme Framework)</li><li><strong>Paid Media &amp; Tracking:</strong> Meta Ads Manager, Google Ads, GA4</li><li><strong>Email &amp; Retention:</strong> Automated post-purchase flows</li><li><strong>Creative Production:</strong> Canva</li></ul></div></section>
+      <section className="ai-section pura-tools"><p className="ai-label">Areas worked on</p><div className="ai-copy"><ul><li><strong>E-commerce platform:</strong> Shopify storefront and product pages</li><li><strong>Payments:</strong> New payment gateway integration</li><li><strong>Supply chain and fulfilment:</strong> Inventory sync, ERP integration</li><li><strong>Customer support:</strong> Chatbot support</li><li><strong>Analytics and performance:</strong> Third-party analytics, customer journey metrics, Google PageSpeed Insights</li></ul></div></section>
 
       <CtaSection kicker="Need clearer growth operations?" title={<>Let&apos;s improve<br /><em>the path to purchase.</em></>} />
     </main>

@@ -27,7 +27,7 @@ export default function ContactPage() {
           <p className="label">Contact</p>
           <h1>Let&apos;s make your week <em>lighter.</em></h1>
           <p className="lead">Tell me a little about your business and what you&apos;d like to hand off. I&apos;ll reply within one working day.</p>
-          <p className="contact-proof">Recently: a leader&apos;s inbox went from 3 hours a day to 45 minutes. <Link href="/case-study/executive-virtual-support">See how</Link>.</p>
+          <p className="contact-proof">Recently: A/B testing and lead scoring raised a studio&apos;s email open rates by 22%. <Link href="/case-study/windwire">See how</Link>.</p>
         </header>
 
         <section className="contact-section section-tight">

@@ -17,10 +17,11 @@ const principles = [
 ]
 
 const experience = [
-  { period: 'Executive support', role: 'Executive & personal assistant', text: 'Managed the inbox, calendar, travel, personal administration, and weekly reporting for a manufacturing General Manager.' },
-  { period: 'Automation & outreach', role: 'Lead generation, CRM automation & invoice processing', text: 'Built Sales Navigator and Apollo outreach pipelines that turned 1,975+ prospects into 231 replies and 3 clients, moved a nationwide collector\'s 90,000+ kitchens from manual dispatch onto CRM routing, and cut invoice processing from 40 minutes to under 10.' },
-  { period: 'Project management', role: 'Project & operations coordinator', text: 'Ran 100+ multilingual projects at once for a global language services provider, across vendors, teams, and three timezones.' },
-  { period: 'E-commerce', role: 'Shopify e-commerce & performance marketing', text: 'Grew a small artisan brand’s online sales and ad returns while handling day-to-day store administration.' },
+  { period: 'Executive support', role: 'Executive & personal assistant', text: 'Supported a manufacturing General Manager and Business Head across five business units: cross-departmental communications, confidential document management, vendor negotiations and contract renewals, corporate events and board meetings for up to 100 attendees, and a contact database of 200+ key partners. Standardized briefing templates cut meeting preparation time by 30%.' },
+  { period: 'Outbound & CRM', role: 'Outbound lead generation specialist', text: 'Designed A/B tests for email subject lines and messaging that raised open rates by 22%, built CRM lead scoring models that improved conversion efficiency by 18%, and automated CRM enrichment to save 10 hours a week. Added AI sentiment analysis and a conversational AI chatbot pilot for initial qualification, and grew the prospect database by 25%.' },
+  { period: 'Automation & AI', role: 'AI automation engineer', text: 'Engineered machine learning models for route adjustments from historical dispatch data, integrated anomaly detection for environmental data, built IoT data ingestion pipelines and custom APIs, and ran containerized Docker and Kubernetes deployments that reduced system downtime by 20%. Workshops on automation opportunities cut manual data entry by 30%.' },
+  { period: 'Project management', role: 'Operations assistant', text: 'Coordinated vendor communications and escalations for a global language services provider, built a centralized project dashboard to show real-time statuses and resource allocation, managed vendor databases and contract documentation, ran compliance audits, and monitored QA standards to reduce rework.' },
+  { period: 'E-commerce', role: 'E-commerce specialist', text: 'Ran A/B tests on product descriptions and pricing that raised average order value by 12%, integrated a new payment gateway that cut cart abandonment by 22%, connected inventory and ERP workflows to reduce stockouts and cut order processing time by 25%, added chatbot support that cut tickets by 30%, and optimized site speed with Google PageSpeed Insights.' },
 ]
 
 const tools = [

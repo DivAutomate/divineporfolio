@@ -3,11 +3,10 @@ import { CaseStudyHeader } from '@/components/case-study-header'
 import { CaseStudyNav } from '@/components/case-study-nav'
 import { CtaSection } from '@/components/cta-section'
 import { SiteFooter } from '@/components/site-footer'
-import { ZoomableFigure } from '@/components/zoomable-figure'
 
 export const metadata: Metadata = {
-  title: 'Field Operations Case Study',
-  description: 'How I moved a nationwide collector serving 90,000+ commercial kitchens off manual route planning and onto a live digital routing system.',
+  title: 'AI Automation Engineering Case Study',
+  description: 'How machine learning route models, IoT data pipelines and containerized deployments cut manual data entry by 30% and downtime by 20% at Mahoney Environmental.',
   alternates: { canonical: '/case-study/mahoney-environmental' },
 }
 
@@ -23,16 +22,15 @@ export default function MahoneyEnvironmentalCaseStudy() {
           { id: 'implementation', label: 'How I did it' },
           { id: 'decisions', label: 'Decisions' },
           { id: 'results', label: 'Results' },
-          { id: 'sample-work', label: 'Sample work' },
         ]}
       />
       <main id="main-content" className="mahoney-case-study">
 
       <header className="mahoney-editorial-hero">
         <p className="mahoney-meta">Case Study</p>
-        <h1>Automating Field Operations Across 90,000 Kitchens</h1>
-        <p className="mahoney-intro">Mahoney Environmental collects used cooking oil and cleans grease traps for more than 90,000 commercial kitchens across dozens of U.S. metro areas. I replaced the manual planning behind that service with a digital system that shows every route live.</p>
-        <p className="mahoney-intro">Here is how I removed the scheduling bottleneck, protected their data, and saved the team hours every week.</p>
+        <h1>Bringing Machine Learning and IoT Automation to Field Operations</h1>
+        <p className="mahoney-intro">Mahoney Environmental collects used cooking oil and cleans grease traps for commercial kitchens across multiple U.S. metro areas. As AI Automation Engineer, I worked on the data and systems behind field operations, building models and pipelines that made daily collection more efficient.</p>
+        <p className="mahoney-intro">Here is how I used historical dispatch data, IoT sensor inputs and containerized deployments to reduce manual work and system downtime.</p>
       </header>
 
       <section className="mahoney-quote">
@@ -42,73 +40,60 @@ export default function MahoneyEnvironmentalCaseStudy() {
 
       <section id="scale" className="mahoney-scale mahoney-content-section">
         <p className="mahoney-section-label">The scale</p>
-        <ul><li>90,000+ commercial kitchens</li><li>Dozens of U.S. metro areas</li><li>Routes rebuilt weekly, not daily</li><li>3-week rebate backlog cleared</li></ul>
+        <ul><li>Historical dispatch data feeding route models</li><li>IoT sensor data ingested across multiple sites</li><li>Legacy systems connected to modern AI platforms</li><li>Containerized deployments on Docker and Kubernetes</li></ul>
       </section>
 
       <section id="challenge" className="mahoney-content-section mahoney-two-column">
         <div><p className="mahoney-section-label">The challenge</p></div>
         <div>
-          <p>Mahoney Environmental collects used cooking oil and cleans grease traps for more than 90,000 commercial kitchens across dozens of U.S. metro areas. Day-to-day planning ran on manual work: a whiteboard, handwritten route sheets, and the memory of a few senior dispatchers.</p>
-          <p>Routes were planned by hand every day. Dispatchers wrote out each driver&apos;s run, then rewrote it whenever a kitchen changed its service frequency or a truck broke down. Collection weights were written at the tank and typed up later. Because of all that manual handling, quarterly rebates took three weeks to calculate. The business could not grow safely like this.</p>
+          <p>Field operations generated a constant stream of dispatch records and environmental data. Route adjustments were made reactively, and discrepancies in data collection were often found late.</p>
+          <p>The systems around that data were split between legacy tools and newer platforms. Manual data entry filled the gaps, and scaling or updating the stack carried downtime risk. The business needed automation that could connect the pieces and grow with the operation.</p>
         </div>
       </section>
 
       <section id="build" className="mahoney-content-section mahoney-two-column">
         <div><p className="mahoney-section-label">What I built</p></div>
         <div>
-          <p>I built a customized routing system directly inside GoHighLevel, tailored exactly to the team&apos;s existing field workflows. It builds driver schedules every week, lets dispatchers change visit frequency on the spot, and keeps all route data in one simple place. The work that used to be done by hand on a whiteboard now happens on a schedule, and staff needed very little training to use it.</p>
-          <p>Everything lives in Mahoney&apos;s own GoHighLevel account. I kept the structure of their existing accounts, so every site arrived with its service history in place instead of being rebuilt from scratch. Drivers log collections through their own logins, and no route or weight data is copied out to a separate spreadsheet. There is one record to trust instead of several that drift apart.</p>
+          <p>I engineered machine learning models that predict optimal route adjustments from historical dispatch data, and integrated AI-driven anomaly detection to surface discrepancies in environmental data collection before they became bigger problems.</p>
+          <p>Alongside the models, I helped design scalable automation frameworks that ingest data from IoT sensors across multiple sites, and built custom APIs that let legacy systems talk to modern AI platforms. Containerized Docker and Kubernetes pipelines kept deployments reliable and cut downtime by 20%.</p>
         </div>
       </section>
 
       <section id="implementation" className="mahoney-implementation mahoney-content-section">
         <p className="mahoney-section-label">How I did it</p>
         <ol>
-          <li><h2>Moved everything into GoHighLevel</h2><p>I imported the customer accounts, addresses, and service schedules into GoHighLevel. For the first time, the whole team could see every kitchen in one place instead of chasing separate lists.</p></li>
-          <li><h2>Built the scheduling engine in n8n</h2><p>Every week, n8n groups accounts into daily routes and creates the driver sheets on its own. What used to take a dispatcher hours of manual planning now runs without anyone touching it.</p></li>
-          <li><h2>Let drivers log collections from the field</h2><p>I set up webhooks so drivers can submit collection weights from their phones. GoHighLevel updates the moment they do.</p></li>
-          <li><h2>Cleared the rebate backlog</h2><p>The system now checks driver logs against each account&apos;s rebate rules on its own. Work that took three weeks is now done right away.</p></li>
+          <li><h2>Train route models on historical dispatch data</h2><p>I analyzed historical dispatch records to engineer machine learning models that predict optimal route adjustments, improving daily collection efficiency.</p></li>
+          <li><h2>Streamline IoT data ingestion</h2><p>Working with cross-functional teams, I helped design scalable automation frameworks that ingest sensor data from multiple sites into one reliable flow.</p></li>
+          <li><h2>Add proactive anomaly detection</h2><p>I integrated AI-driven anomaly detection so discrepancies in environmental data collection were flagged and resolved early instead of being discovered later.</p></li>
+          <li><h2>Connect legacy systems and modernize deployment</h2><p>I developed custom APIs between legacy systems and modern AI platforms to improve data synchronization reliability, and implemented Docker and Kubernetes pipelines that reduced system downtime by 20%. I also led cross-departmental workshops that identified automation opportunities, cutting manual data entry tasks by 30%.</p></li>
         </ol>
       </section>
 
       <section id="tools" className="mahoney-tools mahoney-content-section">
-        <p className="mahoney-section-label">Tools used</p>
+        <p className="mahoney-section-label">Stack</p>
         <div className="ai-stack"><ul>
-          <li><strong>Customer records, routes, and rebates</strong><span>GoHighLevel</span></li>
-          <li><strong>Weekly scheduling engine</strong><span>n8n · scheduled workflow</span></li>
-          <li><strong>Driver sheets and rebate report</strong><span>Google Sheets</span></li>
-          <li><strong>Collection logging from the road</strong><span>REST endpoint · mobile webhooks</span></li>
-          <li><strong>Log validation</strong><span>n8n · checked against account rules</span></li>
-          <li><strong>Dispatch notifications</strong><span>Email · SMTP</span></li>
+          <li><strong>Route optimization</strong><span>Machine learning on historical dispatch data</span></li>
+          <li><strong>Data quality</strong><span>AI-driven anomaly detection</span></li>
+          <li><strong>Data ingestion</strong><span>IoT sensors across multiple sites</span></li>
+          <li><strong>Integration</strong><span>Custom APIs between legacy systems and AI platforms</span></li>
+          <li><strong>Deployment</strong><span>Docker · Kubernetes</span></li>
+          <li><strong>Process improvement</strong><span>Cross-departmental automation workshops</span></li>
         </ul></div>
       </section>
 
       <section id="decisions" className="mahoney-highlights mahoney-content-section">
         <p className="mahoney-section-label">Key decisions</p>
         <div className="ai-highlight-list">
-          <article><span>01</span><div><h2>One record per site</h2><p>Each site has a single profile holding its service type, visit frequency, tank details, and rebate rate. The weekly build reads that profile, so a dispatcher changes the frequency in one place and the next schedule follows. There is no route sheet and weight sheet to keep in sync.</p></div></article>
-          <article><span>02</span><div><h2>Check the weight before it reaches the ledger</h2><p>Every collection that comes in from the field is checked against the site and the account rules before anything is written. A log that does not add up gets flagged for a dispatcher instead of quietly turning into a wrong rebate. Finance works from weights the system has already checked.</p></div></article>
-          <article><span>03</span><div><h2>Rebuild weekly, not redraw daily</h2><p>Routes are built on a weekly schedule rather than rewritten every morning. When a site changes its frequency, only the affected route changes. When a truck breaks down, the day&apos;s route is rerun from the same data instead of being redrawn from memory.</p></div></article>
+          <article><span>01</span><div><h2>Predict route adjustments, don&apos;t just schedule them</h2><p>The models use historical dispatch data to recommend optimal route adjustments. That improved daily collection efficiency instead of leaving every change to manual judgment.</p></div></article>
+          <article><span>02</span><div><h2>Surface data discrepancies early</h2><p>Anomaly detection watches environmental data collection and flags inconsistencies proactively. The team can resolve them before downstream reporting or compliance is affected.</p></div></article>
+          <article><span>03</span><div><h2>Connect the legacy stack, then containerize it</h2><p>Custom APIs removed the friction between legacy systems and modern AI platforms, improving data synchronization reliability. Containerized Docker and Kubernetes deployments made the stack easier to scale and reduced system downtime by 20%.</p></div></article>
         </div>
       </section>
 
       <section id="results" className="mahoney-results mahoney-content-section">
         <p className="mahoney-section-label">The results</p>
-        <p>Mahoney now has a system it can grow on. Customers get more reliable service, routes scale without extra admin, there is less risk of losing data, and the team finds it easy to use.</p>
-        <p>Planning that used to sit with one or two dispatchers now runs on a weekly schedule, and a new site slots into a route instead of starting a fresh list. Rebates come from the same weights drivers submit, so the three-week reconciliation is gone and the quarter closes without chasing paperwork. For drivers, the change is small: they take a weight at the tank, send it from their phone, and the office has it straight away.</p>
-      </section>
-
-      <section id="sample-work" className="mahoney-content-section">
-        <p className="mahoney-section-label">Sample work</p>
-        <ZoomableFigure
-          className="mahoney-workflow"
-          src="/images/sample-work/mahoney-workflow.png"
-          alt="n8n workflow for weekly route building, driver log intake, missing-weight exceptions, and rebate reconciliation"
-          width={2880}
-          height={1800}
-          priority
-          caption="Weekly route build, driver log intake, exceptions and rebate checks. The n8n build that replaced paper dispatch."
-        />
+        <p>Mahoney left the engagement with automation foundations it could build on: route models that make daily collection more efficient, anomaly detection that catches environmental data issues early, and APIs that keep legacy and modern systems in sync.</p>
+        <p>The numbers that matter: <strong>30% less manual data entry</strong> from the automation opportunities identified in cross-departmental workshops, and <strong>20% less system downtime</strong> from containerized deployment pipelines. Just as importantly, the team had a repeatable way to find and ship the next automation win.</p>
       </section>
 
       <CtaSection kicker="Need to digitize a legacy operation?" title={<>Let&apos;s<br /><em>connect.</em></>} />
