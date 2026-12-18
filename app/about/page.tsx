@@ -6,7 +6,7 @@ import { services, site } from '@/lib/site'
 
 export const metadata: Metadata = {
   title: 'About',
-  description: 'Divine Jude is an AI-powered virtual assistant for founders and small teams, covering inbox, calendar, projects, research and the AI automations behind the work.',
+  description: 'Divine Jude is an AI-powered virtual assistant for founders and small teams, covering executive support, operations, outbound lead generation, e-commerce and the AI automations behind the work.',
   alternates: { canonical: '/about' },
 }
 
@@ -17,11 +17,11 @@ const principles = [
 ]
 
 const experience = [
-  { period: 'Executive support', role: 'Executive & personal assistant', text: 'Supported a manufacturing General Manager and Business Head across five business units: cross-departmental communications, confidential document management, vendor negotiations and contract renewals, corporate events and board meetings for up to 100 attendees, and a contact database of 200+ key partners. Standardized briefing templates cut meeting preparation time by 30%.' },
-  { period: 'Outbound & CRM', role: 'Outbound lead generation specialist', text: 'Designed A/B tests for email subject lines and messaging that raised open rates by 22%, built CRM lead scoring models that improved conversion efficiency by 18%, and automated CRM enrichment to save 10 hours a week. Added AI sentiment analysis and a conversational AI chatbot pilot for initial qualification, and grew the prospect database by 25%.' },
-  { period: 'Automation & AI', role: 'AI automation engineer', text: 'Engineered machine learning models for route adjustments from historical dispatch data, integrated anomaly detection for environmental data, built IoT data ingestion pipelines and custom APIs, and ran containerized Docker and Kubernetes deployments that reduced system downtime by 20%. Workshops on automation opportunities cut manual data entry by 30%.' },
-  { period: 'Project management', role: 'Operations assistant', text: 'Coordinated vendor communications and escalations for a global language services provider, built a centralized project dashboard to show real-time statuses and resource allocation, managed vendor databases and contract documentation, ran compliance audits, and monitored QA standards to reduce rework.' },
-  { period: 'E-commerce', role: 'E-commerce specialist', text: 'Ran A/B tests on product descriptions and pricing that raised average order value by 12%, integrated a new payment gateway that cut cart abandonment by 22%, connected inventory and ERP workflows to reduce stockouts and cut order processing time by 25%, added chatbot support that cut tickets by 30%, and optimized site speed with Google PageSpeed Insights.' },
+  { period: 'WindWire Studio · Jan 2026 – Present', role: 'Outbound lead generation specialist', text: 'Designed A/B tests for email subject lines and messaging that raised open rates by 22%, built custom lead scoring models on CRM data that improved conversion efficiency by 18%, and automated CRM enrichment to save 10 hours a week. Integrated AI sentiment analysis and piloted conversational AI chatbots for initial lead qualification, and expanded the prospect database by 25% through competitive market analysis.' },
+  { period: 'Prima Corporation Ltd · Jan 2024 – Dec 2025', role: 'Executive & personal assistant', text: 'Coordinated cross-departmental communications across five business units, implemented a confidential document management system, facilitated vendor negotiations and contract renewals, and organized corporate events and board meetings for up to 100 attendees. Built a contact database of 200+ key partners and standardized briefing templates that cut meeting preparation time by 30%.' },
+  { period: 'Mahoney Environmental · Sep 2023 – Dec 2023', role: 'AI automation engineer', text: 'Engineered machine learning models that predicted optimal route adjustments from historical dispatch data, integrated AI anomaly detection for environmental data, designed IoT data ingestion pipelines across sites, and built custom APIs between legacy systems and modern AI platforms. Containerized Docker and Kubernetes deployments reduced system downtime by 20%, and cross-departmental workshops cut manual data entry by 30%.' },
+  { period: 'TransPerfect · Jul 2022 – Sep 2023', role: 'Operations assistant', text: 'Coordinated vendor communications and escalations for a global localization provider, implemented data entry protocols, managed vendor databases and contract documentation, and built a centralized dashboard showing real-time project statuses and resource allocation. Ran vendor compliance audits and monitored QA standards during document production to reduce rework.' },
+  { period: 'Pura Utz · Nov 2021 – Jun 2022', role: 'E-commerce specialist', text: 'Ran A/B tests on product descriptions and pricing that raised average order value by 12%, integrated a new payment gateway that cut cart abandonment by 22%, synced inventory and connected ERP workflows to reduce stockouts and cut order processing time by 25%, added chatbot support that cut tickets by 30%, and optimized site speed with Google PageSpeed Insights.' },
 ]
 
 const tools = [
@@ -83,7 +83,7 @@ export default function AboutPage() {
             </div>
             <div className="about-split-copy">
               <p>I work as an AI-powered virtual assistant for founders and small teams. Most of the job is invisible: the inbox stays answered, the calendar holds, the travel works, the notes get written, and the follow-up actually happens.</p>
-              <p>The other half is the systems behind it. I map where the admin repeats, then build the AI and n8n pipelines that route it, log it and report it. Five years of that work has covered executive support, global project coordination, outbound research, e-commerce and back-office admin.</p>
+              <p>The other half is the systems behind it. I map where the admin repeats, then build the AI and n8n pipelines that route it, log it and report it. Five years of that work has covered executive support, operations, outbound lead generation, AI automation and e-commerce growth.</p>
               <p>I work remotely from Nigeria, adapt to your tools and timezone, and check the output before anything reaches a client or a live system.</p>
             </div>
           </div>

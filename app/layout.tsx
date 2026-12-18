@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     default: 'Divine Jude | AI-Powered Virtual Assistant',
     template: '%s | Divine Jude',
   },
-  description: 'Divine Jude works as an AI-powered virtual assistant for founders and small teams. Inbox, calendar, projects and research, with AI and n8n automations behind the work.',
+  description: 'Divine Jude works as an AI-powered virtual assistant for founders and small teams: executive support, operations, outbound lead generation, e-commerce and the AI and n8n automations behind the work.',
   metadataBase: new URL(siteUrl),
   authors: [{ name: 'Divine Jude' }],
   creator: 'Divine Jude',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Divine Jude | AI-Powered Virtual Assistant',
-    description: 'Executive support for founders, run on AI and n8n automations.',
+    description: 'Executive support, operations and outbound for founders, run on AI and n8n automations.',
     url: '/',
     siteName: 'Divine Jude',
     locale: 'en_US',
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Divine Jude | AI-Powered Virtual Assistant',
-    description: 'Executive support for founders, run on AI and n8n automations.',
+    description: 'Executive support, operations and outbound for founders, run on AI and n8n automations.',
   },
   icons: {
     icon: [
@@ -99,10 +99,11 @@ export default function RootLayout({
     sameAs: site.socials.map((social) => social.href),
     knowsAbout: [
       'Executive support',
-      'AI and workflow automation',
-      'Project coordination',
-      'Lead generation',
+      'Operations support',
+      'Outbound lead generation',
       'E-commerce operations',
+      'AI and workflow automation',
+      'Data and reporting',
     ],
   }
 

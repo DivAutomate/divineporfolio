@@ -16,7 +16,7 @@
     --brand: #3f6b0c;
   }
 
-  @page { size: letter; margin: 0; }
+  @page { size: A4; margin: 0; }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -30,8 +30,8 @@
 
   .page {
     position: relative;
-    width: 8.5in;
-    height: 11in;
+    width: 210mm;
+    height: 297mm;
     padding: 0.5in 0.6in 0.62in;
     overflow: hidden;
     background: #fff;
@@ -52,39 +52,33 @@
   }
 
   .name {
-    margin-top: 18pt;
-    font-size: 35pt;
-    font-weight: 500;
-    letter-spacing: -0.055em;
+    margin-top: 16pt;
+    font-size: 32pt;
+    font-weight: 600;
+    letter-spacing: -0.045em;
     line-height: 1;
+    text-align: center;
   }
-  .name .dot { color: var(--accent); }
 
   .subtitle {
-    margin-top: 9pt;
-    font-size: 14.5pt;
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    margin-top: 6pt;
+    font-size: 11pt;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    text-align: center;
     color: var(--muted);
-  }
-
-  .profile {
-    max-width: 6.15in;
-    margin-top: 10pt;
-    font-size: 10.3pt;
-    line-height: 1.55;
-    color: #2f302b;
   }
 
   .contact {
     display: flex;
+    justify-content: center;
     flex-wrap: wrap;
-    gap: 4pt 18pt;
-    margin-top: 10pt;
+    gap: 4pt 14pt;
+    margin-top: 8pt;
     list-style: none;
     font-family: 'DM Mono', monospace;
     font-size: 7.8pt;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
   .contact a {
@@ -94,11 +88,20 @@
     padding-bottom: 1.2pt;
   }
 
+  .profile {
+    max-width: 6.5in;
+    margin: 14pt auto 0;
+    font-size: 9.4pt;
+    line-height: 1.5;
+    font-style: italic;
+    color: #2f302b;
+  }
+
   .sec {
     display: flex;
     align-items: center;
     gap: 8pt;
-    margin-top: 17pt;
+    margin-top: 15pt;
     font-family: 'DM Mono', monospace;
     font-size: 7.8pt;
     font-weight: 500;
@@ -108,50 +111,42 @@
   .sec::before { content: ''; width: 4.5pt; height: 4.5pt; background: var(--accent); flex: none; }
   .sec::after { content: ''; flex: 1; height: 0.75pt; background: var(--line); }
 
-  .job { margin-top: 11pt; }
+  .job { margin-top: 10pt; }
   .job-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
-  .job-head h2 { font-size: 12.4pt; font-weight: 600; letter-spacing: -0.018em; }
+  .job-head h2 { font-size: 11.4pt; font-weight: 600; letter-spacing: -0.015em; }
   .dates {
     font-family: 'DM Mono', monospace;
-    font-size: 7.4pt;
-    letter-spacing: 0.08em;
+    font-size: 7.2pt;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--brand);
     white-space: nowrap;
   }
-  .role { margin-top: 1.5pt; font-size: 9.4pt; color: var(--muted); }
+  .role { margin-top: 1pt; font-size: 9.2pt; font-style: italic; color: var(--muted); }
 
-  .job ul { margin-top: 5pt; list-style: none; }
+  .job ul { margin-top: 4pt; list-style: none; }
   .job li {
     position: relative;
     padding-left: 11pt;
-    margin-bottom: 3pt;
-    font-size: 9.4pt;
-    line-height: 1.44;
+    margin-bottom: 2.2pt;
+    font-size: 8.9pt;
+    line-height: 1.4;
     color: #2b2c27;
   }
   .job li::before {
     content: '';
     position: absolute;
     left: 0;
-    top: 5.1pt;
-    width: 3.4pt;
-    height: 3.4pt;
+    top: 4.8pt;
+    width: 3.2pt;
+    height: 3.2pt;
     background: var(--accent);
   }
 
-  .skills {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 7pt 26pt;
-    margin-top: 9pt;
-  }
-  .skills h3 { font-size: 9.5pt; font-weight: 600; letter-spacing: -0.01em; }
-  .skills p { margin-top: 1pt; font-size: 9pt; line-height: 1.45; color: var(--muted); }
+  .edu-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; margin-top: 8pt; }
+  .edu-head h2 { font-size: 10.2pt; font-weight: 600; letter-spacing: -0.015em; }
+  .edu-head span { font-size: 9.2pt; color: var(--muted); }
 
-  .edu-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; margin-top: 9pt; }
-  .edu-head h2 { font-size: 10.4pt; font-weight: 600; letter-spacing: -0.015em; }
-  .edu-head span { font-size: 9.4pt; color: var(--muted); }
   .certs {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -159,20 +154,40 @@
     margin-top: 6pt;
     list-style: none;
   }
-  .certs li { position: relative; padding-left: 11pt; font-size: 9.4pt; color: #2b2c27; }
+  .certs li { position: relative; padding-left: 11pt; font-size: 9.2pt; color: #2b2c27; }
   .certs li::before {
     content: '';
     position: absolute;
     left: 0;
     top: 5pt;
-    width: 3.4pt;
-    height: 3.4pt;
+    width: 3.2pt;
+    height: 3.2pt;
     background: var(--accent);
   }
 
-  .results { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16pt; margin-top: 8pt; }
-  .results strong { display: block; font-size: 23pt; font-weight: 500; letter-spacing: -0.05em; line-height: 1.05; }
-  .results span { display: block; margin-top: 4pt; font-size: 8.8pt; line-height: 1.4; color: var(--muted); }
+  .skills {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2pt 26pt;
+    margin-top: 7pt;
+    list-style: none;
+  }
+  .skills li {
+    position: relative;
+    padding-left: 11pt;
+    font-size: 9.2pt;
+    line-height: 1.55;
+    color: #2b2c27;
+  }
+  .skills li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 5.4pt;
+    width: 3.2pt;
+    height: 3.2pt;
+    background: var(--accent);
+  }
 
   footer {
     position: absolute;
@@ -200,126 +215,155 @@
     <span>WAT / UTC+1</span>
   </div>
 
-  <h1 class="name">Divine Jude<span class="dot">.</span></h1>
-  <p class="subtitle">Operations &amp; Executive Support · AI &amp; Automation</p>
-
-  <p class="profile">Operations and executive support partner for founders and small teams. I take over inboxes, calendars, projects and research, then build the automations that keep the work moving. Five years across remote operations, lead generation and e-commerce growth.</p>
+  <h1 class="name">Divine Jude</h1>
+  <p class="subtitle">Operations &amp; Automation Specialist</p>
 
   <ul class="contact">
-    <li><a href="https://wa.me/2349052885667">WhatsApp</a></li>
-    <li><a href="https://divinejude.vercel.app">Portfolio</a></li>
-    <li><a href="https://www.linkedin.com/in/divinechidubem">LinkedIn</a></li>
-    <li><a href="mailto:judedivine9@gmail.com">Gmail</a></li>
+    <li><a href="mailto:judedivine9@gmail.com">judedivine9@gmail.com</a></li>
+    <li><a href="https://www.linkedin.com/in/divinejude/">LinkedIn</a></li>
+    <li><a href="https://divinejude.vercel.app/work">Portfolio</a></li>
   </ul>
 
-  <div class="sec">Experience</div>
+  <div class="sec">Professional Summary</div>
+  <p class="profile">Operations and automation specialist with 5 years’ experience optimizing CRM workflows, executing outbound lead generation, and supporting executive functions. Proficient in AI-driven tools like Claude and Apollo, A/B testing, and building n8n workflows to enhance e-commerce growth and project coordination.</p>
+
+  <div class="sec">Work Experience</div>
 
   <article class="job">
-    <div class="job-head"><h2>WindWire Studio</h2><span class="dates">January 2026 – Present</span></div>
-    <p class="role">Outbound Lead Generation Specialist · Remote</p>
+    <div class="job-head"><h2>WindWire Studio</h2><span class="dates">Jan 2026 – Present</span></div>
+    <p class="role">Outbound Lead Generation Specialist</p>
     <ul>
-      <li>Built a full-funnel outbound engine for the founder, scaling to 1,975+ targeted profiles across two multi-channel campaigns.</li>
-      <li>Set up cold and warm email on secondary domains with SPF, DKIM and DMARC records, so mail reaches the inbox and the domain keeps its reputation.</li>
-      <li>Worked around Sales Navigator filter errors (over 40% inaccurate) by cross-checking Clutch, ZoomInfo and Google X-Ray, which produced 403+ verified companies and tech founder profiles.</li>
-      <li>Connected Apollo and Claude to pull each prospect's website copy, recent product news and podcast interviews, which cut manual research time by 60%.</li>
-      <li>Booked 3 discovery calls a week through a Sales Navigator campaign and an Apollo plus Claude campaign, which brought 231 replies and 3 clients.</li>
+      <li>Designed and implemented A/B testing strategies for email subject lines and messaging, increasing open rates by 22%</li>
+      <li>Collaborated with marketing and product teams to align outbound messaging with evolving brand positioning and customer pain points</li>
+      <li>Developed custom lead scoring models using CRM data to prioritize outreach efforts and improve conversion efficiency by 18%</li>
+      <li>Streamlined CRM data workflows by implementing automated enrichment processes, reducing manual entry errors, and saving 10 hours weekly</li>
+      <li>Integrated AI-driven sentiment analysis tools to tailor outreach messaging, improving engagement quality and response relevance</li>
+      <li>Piloted integration of conversational AI chatbots for initial lead qualification, accelerating response times and freeing sales resources for high-value prospects</li>
+      <li>Conducted competitive market analysis to identify untapped lead segments, expanding the prospect database by 25%</li>
     </ul>
   </article>
 
   <article class="job">
-    <div class="job-head"><h2>Prima Corporation Ltd.</h2><span class="dates">January 2024 – December 2025</span></div>
-    <p class="role">Executive &amp; Personal Assistant · Hybrid</p>
+    <div class="job-head"><h2>Prima Corporation Ltd.</h2><span class="dates">Jan 2024 – Dec 2025</span></div>
+    <p class="role">Executive &amp; Personal Assistant</p>
     <ul>
-      <li>Ran a 300+ daily B2B email stream through Gmail and Asana, with a triage system that cut key account response times to under 1 hour.</li>
-      <li>Freed 25% of the executive's schedule by moving internal meetings to Calendly and keeping pre-read agendas in Notion.</li>
-      <li>Planned complex international trips in TripIt Pro and handled estate admin logistics and household payroll with full discretion.</li>
-      <li>Pulled factory and supply chain data into Google Sheets, saving 4+ hours of manual executive reporting each week.</li>
-    </ul>
-  </article>
-
-  <article class="job">
-    <div class="job-head"><h2>Mahoney Environmental</h2><span class="dates">September 2023 – December 2023</span></div>
-    <p class="role">AI Automation Engineer · Remote</p>
-    <ul>
-      <li>Moved driver dispatch and field collection for a nationwide collector serving 90,000+ commercial kitchens out of paper and into GoHighLevel.</li>
-      <li>Built a custom n8n scheduling engine that groups client accounts into 6 daily routes on a weekly trigger.</li>
-      <li>Set up REST endpoints and webhooks so drivers can log collection weights from their phones.</li>
-      <li>Built data checks that compare field logs against account rules, which cleared a 3-week rebate backlog.</li>
-      <li>Kept 99.5% uptime across the n8n workflows, with no manual dispatch bottlenecks.</li>
+      <li>Coordinated cross-departmental communications to streamline project updates and enhance executive visibility across 5 business units</li>
+      <li>Implemented a confidential document management system that improved retrieval efficiency and ensured compliance with corporate data policies</li>
+      <li>Facilitated vendor negotiations and contract renewals, contributing to cost savings and improved service terms for the executive office</li>
+      <li>Organized high-profile corporate events and board meetings, managing logistics for up to 100 attendees while maintaining strict confidentiality</li>
+      <li>Designed and maintained a comprehensive contact database, enhancing stakeholder engagement and accelerating communication workflows with over 200 key partners</li>
+      <li>Developed standardized briefing templates for executive meetings, reducing preparation time by 30% and improving information clarity for decision-making</li>
     </ul>
   </article>
 
   <footer>
     <span>Divine Jude</span>
-    <span>Operations &amp; Executive Support · AI &amp; Automation</span>
-    <span>01 / 02</span>
+    <span>judedivine9@gmail.com · LinkedIn · Portfolio</span>
+    <span>01 / 03</span>
   </footer>
 </section>
 
 <section class="page">
   <div class="strip">
-    <span>Divine Jude</span>
-    <span>Operations &amp; Executive Support · AI &amp; Automation</span>
+    <span>Divine Jude · Work Experience</span>
+    <span>Operations &amp; Automation Specialist</span>
   </div>
 
   <article class="job" style="margin-top: 12pt">
-    <div class="job-head"><h2>TransPerfect</h2><span class="dates">July 2022 – September 2023</span></div>
-    <p class="role">Operations Assistant · Remote</p>
+    <div class="job-head"><h2>Mahoney Environmental</h2><span class="dates">Sep 2023 – Dec 2023</span></div>
+    <p class="role">AI Automation Engineer</p>
     <ul>
-      <li>Ran localization pipelines and document production for 30+ enterprise accounts ($5K to $250K) across EMEA, APAC and North America.</li>
-      <li>Built a Trello workspace for 100+ concurrent multilingual projects across CET, MDT and IST, with a 98% on-time delivery rate.</li>
-      <li>Set up async handoffs and SLA triggers that cleared translation blockers, cutting production errors by 20% and lead times by 15%.</li>
-      <li>Wrote SOP templates and training checklists in Trello, which cut global vendor onboarding and internal team scaling time by 40%.</li>
-      <li>Tracked account budgets and project scope, helping cut production cost losses by 38% through tighter vendor delegation.</li>
+      <li>Engineered machine learning models to predict optimal route adjustments, enhancing daily collection efficiency by analyzing historical dispatch data</li>
+      <li>Integrated AI-driven anomaly detection systems to proactively identify and resolve discrepancies in environmental data collection</li>
+      <li>Collaborated with cross-functional teams to design scalable automation frameworks that streamlined data ingestion from IoT sensors across multiple sites</li>
+      <li>Developed custom APIs facilitating seamless communication between legacy systems and modern AI platforms, improving data synchronization reliability</li>
+      <li>Implemented containerized deployment pipelines using Docker and Kubernetes to enhance scalability and reduce system downtime by 20%</li>
+      <li>Led cross-departmental workshops to identify automation opportunities, resulting in a 30% reduction in manual data entry tasks</li>
     </ul>
   </article>
 
   <article class="job">
-    <div class="job-head"><h2>Pura Utz</h2><span class="dates">November 2021 – June 2022</span></div>
-    <p class="role">E-Commerce Specialist · Remote</p>
+    <div class="job-head"><h2>TransPerfect</h2><span class="dates">Jul 2022 – Sep 2023</span></div>
+    <p class="role">Operations Assistant</p>
     <ul>
-      <li>Set up post-purchase email flows and landing pages that matched each visitor's source, which turned first-time buyers into repeat orders.</li>
-      <li>Rebuilt a broken Meta Ads account into a CBO testing framework, which reached a 3.5x blended ROAS and doubled store revenue year on year.</li>
-      <li>Compressed 1,200+ product images and tidied duplicate variant pages for faster mobile browsing.</li>
-      <li>Ran early Google Shopping and Instagram tests with broad audiences, keeping acquisition cost low on a small budget.</li>
-      <li>Ran front-end layouts and hero banners in Canva, lifting the store conversion rate from 1.8% to 2.9%.</li>
+      <li>Coordinated vendor communications and escalations to resolve translation discrepancies, enhancing client satisfaction across multiple regions</li>
+      <li>Implemented data entry protocols in project management tools to improve accuracy and streamline reporting for ongoing localization efforts</li>
+      <li>Managed vendor database updates and contract documentation to ensure accuracy and compliance with company policies</li>
+      <li>Designed and implemented a centralized dashboard using project management software to visualize real-time project statuses and resource allocation</li>
+      <li>Monitored vendor compliance with contractual obligations through regular audits, contributing to improved service quality and risk mitigation</li>
+      <li>Monitored compliance with quality assurance standards during document production, reducing rework cycles and improving final deliverable consistency</li>
     </ul>
   </article>
 
-  <div class="sec">Core capabilities</div>
-  <div class="skills">
-    <div><h3>Operations &amp; Project Management</h3><p>Operations support, project coordination, process documentation, SOPs</p></div>
-    <div><h3>Automation &amp; AI</h3><p>n8n, Zapier, Make.com, REST APIs, webhooks, LangChain, Claude</p></div>
-    <div><h3>Executive Support</h3><p>Inbox and calendar management, travel, meeting notes, gatekeeping</p></div>
-    <div><h3>E-commerce &amp; Growth</h3><p>Shopify, Meta Ads, Google Shopping, email flows, GA4, outbound lead generation</p></div>
-    <div><h3>CRM &amp; Data</h3><p>GoHighLevel, HubSpot, Airtable, Apollo, reporting, pipeline hygiene</p></div>
-    <div><h3>Productivity Suite</h3><p>Google Workspace, Microsoft 365, Notion, Asana, Calendly, TripIt Pro, Slack</p></div>
-  </div>
-
-  <div class="sec">Education &amp; certifications</div>
-  <div class="edu-head">
-    <h2>Bachelor of Science in Business Administration</h2>
-    <span>University of Port Harcourt · Graduated 2021</span>
-  </div>
-  <ul class="certs">
-    <li>ALX Virtual Assistant (2023)</li>
-    <li>Google Analytics Certificate (2021)</li>
-    <li>IBM Data Analyst Professional Certificate (2022)</li>
-    <li>Advanced Google Sheets &amp; Excel (2025)</li>
-  </ul>
-
-  <div class="sec">Selected results</div>
-  <div class="results">
-    <div><strong>98%</strong><span>Projects delivered on time</span></div>
-    <div><strong>231</strong><span>Replies in 12 weeks</span></div>
-    <div><strong>2x</strong><span>Online store revenue</span></div>
-    <div><strong>25%</strong><span>Of a leader's week reclaimed</span></div>
-  </div>
+  <article class="job">
+    <div class="job-head"><h2>Pura Utz</h2><span class="dates">Nov 2021 – Jun 2022</span></div>
+    <p class="role">E-Commerce Specialist</p>
+    <ul>
+      <li>Implemented A/B testing protocols for product descriptions and pricing strategies, enhancing user engagement and increasing average order value by 12%</li>
+      <li>Collaborated with supply chain teams to synchronize inventory updates with e-commerce platforms, reducing stockouts and improving customer satisfaction scores</li>
+      <li>Integrated third-party analytics tools to track customer journey metrics, enabling data-driven marketing adjustments that improved campaign efficiency</li>
+      <li>Spearheaded the integration of a new payment gateway, reducing checkout friction and decreasing cart abandonment rates by 22%</li>
+      <li>Streamlined order fulfillment workflows through integration of ERP systems, cutting processing time by 25% and enhancing delivery accuracy</li>
+      <li>Implemented chatbot support on the e-commerce platform to enhance customer service response times and reduce support tickets by 30%</li>
+      <li>Monitored and optimized site speed performance using Google PageSpeed Insights, resulting in improved user experience and lower bounce rates</li>
+    </ul>
+  </article>
 
   <footer>
     <span>Divine Jude</span>
-    <span>Operations &amp; Executive Support · AI &amp; Automation</span>
-    <span>02 / 02</span>
+    <span>judedivine9@gmail.com · LinkedIn · Portfolio</span>
+    <span>02 / 03</span>
+  </footer>
+</section>
+
+<section class="page">
+  <div class="strip">
+    <span>Divine Jude · Skills &amp; Education</span>
+    <span>Operations &amp; Automation Specialist</span>
+  </div>
+
+  <div class="sec" style="margin-top: 12pt">Education</div>
+  <div class="edu-head">
+    <h2>University of Port Harcourt, Nigeria</h2>
+    <span>2021 · Bachelor of Science in Biotechnology</span>
+  </div>
+
+  <div class="sec">Core Skills</div>
+  <ul class="skills">
+    <li>Operations Support</li>
+    <li>AI Automation Engineering</li>
+    <li>Project Coordination</li>
+    <li>Data Analysis Using Google Sheets</li>
+    <li>Executive Support</li>
+    <li>International Travel Planning</li>
+    <li>Inbox and Calendar Management</li>
+    <li>Lead Qualification</li>
+    <li>Process Documentation</li>
+    <li>Workflow Uptime Maintenance with n8n</li>
+    <li>Outbound Lead Generation</li>
+    <li>Data Validation Checks Development</li>
+    <li>CRM Data Management</li>
+    <li>E-commerce Growth</li>
+    <li>Lead Scoring Model Development</li>
+    <li>Project Management</li>
+    <li>A/B Testing for Email Campaigns</li>
+    <li>Full-funnel Outbound Sales</li>
+    <li>Notion Agendas Management</li>
+    <li>Claude AI Model</li>
+  </ul>
+
+  <div class="sec">Certifications</div>
+  <ul class="certs">
+    <li>IBM Data Analyst Professional Certificate (2022)</li>
+    <li>ALX Virtual Assistant (2023)</li>
+    <li>Google Analytics Certificate (2021)</li>
+    <li>Advanced Google Sheets &amp; Excel (2025)</li>
+  </ul>
+
+  <footer>
+    <span>Divine Jude</span>
+    <span>judedivine9@gmail.com · LinkedIn · Portfolio</span>
+    <span>03 / 03</span>
   </footer>
 </section>
 

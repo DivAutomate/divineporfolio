@@ -8,7 +8,7 @@ export const site = {
   location: 'Nigeria · Working remotely worldwide',
   portrait: '/images/portrait.webp',
   socials: [
-    { label: 'LinkedIn', href: 'https://linkedin.com/in/divinechidubem' },
+    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/divinejude/' },
     { label: 'X', href: 'https://x.com/divautomation' },
   ],
 }
@@ -37,7 +37,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'project-management',
-    title: 'Project Management',
+    title: 'Operations Support',
     category: 'Operations support · Localization delivery',
     description: 'A centralized project dashboard, tighter vendor protocols and QA checks that kept localization work accurate and visible across regions.',
     tags: ['Vendor management', 'Compliance', 'QA'],
@@ -100,7 +100,7 @@ export const projects: Project[] = [
 export const services = [
   { title: 'Executive support', text: 'Inbox, calendar, travel, research and the follow-ups that decide whether things move, with AI drafting and summarising the repeatable work and a person checking every send.' },
   { title: 'AI & workflow automation', text: 'Practical n8n and AI pipelines for repetitive admin: routing, extraction, reporting and the handoffs in between, reviewed before anything touches live records.' },
-  { title: 'Project coordination', text: 'Clear timelines, task boards, vendor handoffs, and status updates that keep delivery on track.' },
+  { title: 'Operations & project coordination', text: 'Clear timelines, task boards, vendor handoffs, compliance checks, and status updates that keep delivery on track.' },
   { title: 'Lead generation', text: 'A/B-tested outbound, lead scoring models and automated CRM enrichment that fill your pipeline with better-fit prospects.' },
   { title: 'E-commerce growth', text: 'Product and pricing tests, checkout fixes, inventory sync and ERP integration that help a store sell and fulfil smoothly.' },
   { title: 'Data & reporting', text: 'Data entry and clean-up for spreadsheets, CRM records, invoices and receipts, plus simple dashboards, so decisions start from accurate numbers.' },
