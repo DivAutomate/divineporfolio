@@ -1,0 +1,1680 @@
+{
+  "name": "AI Lead Follow-Up Recovery",
+  "nodes": [
+    {
+      "id": "73ad202f-cb62-5c32-b5fd-6c53369b3d52",
+      "name": "Sticky: Intake & CRM",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        -260
+      ],
+      "parameters": {
+        "content": "## 1 \u00b7 Intake, validation & CRM upsert\nWebhook accepts a lead, validates email/phone/location/message, dedupes by event ID against GoHighLevel, then answers 202 immediately while processing continues. The CRM upsert is idempotent by email/phone; duplicate deliveries stop at the 200 response.",
+        "height": 590,
+        "width": 2520,
+        "color": 4
+      }
+    },
+    {
+      "id": "6fab6bea-bce5-5dc0-9019-bceefe921870",
+      "name": "Sticky: AI qualification",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        380
+      ],
+      "parameters": {
+        "content": "## 2 \u00b7 Claude qualification & first reply\nClaude returns strict JSON: fit score, confidence, intent, summary and draft. Code validates the shape and applies fixed guardrails. High-confidence replies send through GoHighLevel; risky, ambiguous, phone-only or failed outputs become a human review task.",
+        "height": 570,
+        "width": 2160,
+        "color": 5
+      }
+    },
+    {
+      "id": "4f127ef4-4122-5fc4-b720-7663bda7fc98",
+      "name": "Sticky: Follow-ups",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        980
+      ],
+      "parameters": {
+        "content": "## 3 \u00b7 Durable follow-ups & handoffs\nBefore each follow-up the workflow re-reads the GoHighLevel contact and stops if it has a replied, opt-out or closed tag. Failed sends become manual tasks instead of silent losses. A human gets a final task after two follow-ups.",
+        "height": 990,
+        "width": 2460,
+        "color": 3
+      }
+    },
+    {
+      "id": "9191a3b5-a78b-55c4-8eb0-6b328dde0454",
+      "name": "Sticky: Reply loop",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -160,
+        2040
+      ],
+      "parameters": {
+        "content": "## 4 \u00b7 Reply loop\nThe reply webhook adds the **replied** tag to the GoHighLevel contact. The next follow-up checkpoint sees the tag and exits the sequence.",
+        "height": 490,
+        "width": 1600,
+        "color": 6
+      }
+    },
+    {
+      "id": "1039061f-214b-5a97-a03d-06b112f29e09",
+      "name": "Lead Intake Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "aa258dbb-f560-560e-a33e-22d5ee8d3fca",
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-followup-intake",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "lead-webhook-secret",
+          "name": "Lead Webhook Secret"
+        }
+      }
+    },
+    {
+      "id": "f8cf8eed-b02e-52ba-8a82-e208254de1ea",
+      "name": "Validate & Normalize",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const rawInput = $input.first().json;\nlet p = rawInput.body ?? rawInput;\nif (typeof p === 'string') {\n  try { p = JSON.parse(p); } catch { p = {}; }\n}\nif (p && typeof p === 'object' && p.data && !p.email && !p.phone) p = p.data;\nif (!p || typeof p !== 'object') p = {};\n\nconst CONFIG = {\n  locationId: 'REPLACE_WITH_GHL_LOCATION_ID', // optional fallback if payload has no location_id\n};\nconst clean = (value, max = 500) => String(value ?? '').trim().slice(0, max);\n\nconst email = clean(p.email, 254).toLowerCase();\nconst emailOk = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]{2,}$/.test(email);\nlet phone = String(p.phone ?? '').replace(/[^\\d+]/g, '');\nif (phone && !phone.startsWith('+')) phone = '+' + phone;\nconst phoneOk = /^\\+\\d{7,15}$/.test(phone);\n\nconst fullName = clean(p.full_name ?? p.name, 160);\nlet firstName = clean(p.first_name ?? p.firstName, 80);\nlet lastName = clean(p.last_name ?? p.lastName, 80);\nif (!firstName && fullName) {\n  const parts = fullName.split(/\\s+/);\n  firstName = parts.shift() || '';\n  lastName = lastName || parts.join(' ');\n}\n\nconst source = clean(p.source ?? p.utm_source ?? 'web_form', 80).toLowerCase().replace(/[^a-z0-9_-]+/g, '-') || 'web_form';\nconst message = clean(p.message ?? p.notes ?? p.enquiry ?? '', 2000);\nconst eventId = clean(p.event_id ?? p.eventId ?? p.id, 120) || `${email || phone}|${source}|${clean(p.received_at ?? p.created_at, 60)}`;\nconst locationRaw = clean(p.location_id ?? p.locationId, 80) || CONFIG.locationId;\nconst locationId = locationRaw === 'REPLACE_WITH_GHL_LOCATION_ID' ? '' : locationRaw;\nconst consent = p.consent !== false && p.opted_out !== true && p.do_not_contact !== true;\n\nconst errors = [];\nif (!emailOk && !phoneOk) errors.push('A valid email or E.164 phone is required');\nif (!locationId) errors.push('location_id is required (send it in the payload or set it in Validate & Normalize)');\nif (!message) errors.push('message is required');\nelse if (message.length < 5) errors.push('message is too short');\nif (!consent) errors.push('contact has opted out or consent is missing');\nif (!eventId) errors.push('event_id is required');\n\nreturn [{\n  json: {\n    valid: errors.length === 0,\n    errors,\n    event_id: eventId,\n    location_id: locationId,\n    lead: {\n      firstName,\n      lastName,\n      fullName: [firstName, lastName].filter(Boolean).join(' '),\n      email: emailOk ? email : '',\n      phone: phoneOk ? phone : '',\n      source,\n      message,\n      consent,\n      received_at: clean(p.received_at ?? p.created_at, 80) || new Date().toISOString(),\n    },\n  },\n}];"
+      }
+    },
+    {
+      "id": "f92e36f5-cc6a-5054-94a8-b4ea0573f190",
+      "name": "Valid lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "de745bba",
+              "leftValue": "={{ String($json.valid) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a92ea223-46b4-582a-9aff-49c49d54e1b1",
+      "name": "Respond 422 Invalid",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        840,
+        200
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'rejected', errors: $json.errors, event_id: $json.event_id } }}",
+        "options": {
+          "responseCode": 422
+        }
+      }
+    },
+    {
+      "id": "0633ac44-129f-502d-8b4c-56a18096197b",
+      "name": "Build Lookup Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        840,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const data = $input.first().json;\nconst { lead } = data;\nreturn [{\n  json: {\n    ...data,\n    lookup_query: lead.email || lead.phone,\n  },\n}];"
+      }
+    },
+    {
+      "id": "776a2c9b-3fcc-5c8d-9e22-ce38946408e3",
+      "name": "GoHighLevel: Find Existing Contact",
+      "type": "n8n-nodes-base.highLevel",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        0
+      ],
+      "parameters": {
+        "resource": "contact",
+        "operation": "getAll",
+        "returnAll": true,
+        "filters": {
+          "query": "={{ $json.lookup_query }}"
+        },
+        "options": {}
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "onError": "continueRegularOutput",
+      "alwaysOutputData": true,
+      "notes": "Native HighLevel node: Contact \u00b7 Get Many. Searches by email or phone; duplicate check compares the stored event ID."
+    },
+    {
+      "id": "a6adb641-5421-5fbc-8e5e-006b99a64e2b",
+      "name": "Check Duplicate & Build Upsert",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const context = $('Build Lookup Request').first().json;\nconst items = $input.all().map((item) => item.json || {});\nconst contacts = items.filter((item) => item && item.id && !item.error);\nconst lookup_failed = items.some((item) => item && item.error);\n\nconst CONFIG = {\n  eventFieldId: 'REPLACE_WITH_GHL_EVENT_FIELD_ID',\n  eventFieldKey: 'lead_intake_event_id',\n};\nconst fieldValue = (field) => field?.value ?? field?.fieldValue ?? field?.field_value ?? null;\n\nconst duplicateContact = contacts.find((contact) => {\n  const fields = Array.isArray(contact.customFields) ? contact.customFields : [];\n  return fields.some((field) => {\n    const idMatch = CONFIG.eventFieldId && CONFIG.eventFieldId !== 'REPLACE_WITH_GHL_EVENT_FIELD_ID' && field.id === CONFIG.eventFieldId;\n    const keyMatch = field.key === CONFIG.eventFieldKey || field.fieldKey === CONFIG.eventFieldKey;\n    return (idMatch || keyMatch) && String(fieldValue(field)) === context.event_id;\n  });\n});\n\nif (duplicateContact) {\n  return [{\n    json: {\n      ...context,\n      duplicate: true,\n      duplicate_contact_id: duplicateContact.id || null,\n    },\n  }];\n}\n\n// GHL upsert replaces all tags on an existing contact, so only tag genuinely new contacts.\nconst is_new_contact = contacts.length === 0;\n\nreturn [{\n  json: {\n    ...context,\n    duplicate: false,\n    lookup_failed,\n    existing_contact_id: contacts[0]?.id || null,\n    is_new_contact,\n  },\n}];"
+      }
+    },
+    {
+      "id": "757ccd1e-e9c7-5942-8930-fc0beabd4e7f",
+      "name": "Duplicate event?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1680,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "463023db",
+              "leftValue": "={{ String($json.duplicate) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "c800f242-1bac-54f3-951f-3341619682e5",
+      "name": "Respond 202 Accepted",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1960,
+        -180
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'accepted', event_id: $json.event_id } }}",
+        "options": {
+          "responseCode": 202
+        }
+      }
+    },
+    {
+      "id": "90254195-dd1f-52fc-955b-edc848a34d65",
+      "name": "Respond 200 Duplicate",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1960,
+        170
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'duplicate_ignored', event_id: $json.event_id, contact_id: $json.duplicate_contact_id } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "2740c0d8-8de7-54b8-aa5b-a35be249d534",
+      "name": "GoHighLevel: Upsert Contact",
+      "type": "n8n-nodes-base.highLevel",
+      "typeVersion": 2,
+      "position": [
+        1960,
+        0
+      ],
+      "parameters": {
+        "resource": "contact",
+        "operation": "create",
+        "email": "={{ $json.lead.email || '' }}",
+        "phone": "={{ $json.lead.phone || '' }}",
+        "additionalFields": {
+          "firstName": "={{ $json.lead.firstName || '' }}",
+          "lastName": "={{ $json.lead.lastName || '' }}",
+          "name": "={{ $json.lead.fullName || '' }}",
+          "source": "={{ $json.lead.source }}",
+          "tags": "={{ $json.is_new_contact ? 'lead-intake,ai-followup' : '' }}",
+          "customFields": {
+            "values": [
+              {
+                "fieldId": {
+                  "__rl": true,
+                  "mode": "id",
+                  "value": "REPLACE_WITH_GHL_EVENT_FIELD_ID"
+                },
+                "fieldValue": "={{ $json.event_id }}"
+              },
+              {
+                "fieldId": {
+                  "__rl": true,
+                  "mode": "id",
+                  "value": "REPLACE_WITH_GHL_STATUS_FIELD_ID"
+                },
+                "fieldValue": "new"
+              }
+            ]
+          }
+        }
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "notes": "Native HighLevel node: Contact \u00b7 Create or Update (upsert by email or phone)."
+    },
+    {
+      "id": "25c50511-584a-5443-950a-b720e4eb75c5",
+      "name": "Build Claude Request",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        0,
+        500
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const ctx = $('Check Duplicate & Build Upsert').first().json;\nconst upsert = $input.first().json || {};\nconst contact = upsert.contact || upsert;\nconst contactId = contact.id;\nif (!contactId) throw new Error('GoHighLevel upsert returned no contact id');\n\nconst lead = ctx.lead || {};\nconst claudeSystem = `You qualify inbound leads for a small B2B service business and draft the first reply.\nReturn valid JSON only, with no markdown fences, using exactly these keys:\n{\"fit_score\": number 1-5, \"confidence\": number 0-1, \"intent\": \"short label\", \"needs_human\": boolean, \"reason\": \"one sentence\", \"subject\": \"email subject under 8 words\", \"suggested_reply\": \"plain-text email under 110 words\"}\nRules:\n- Write a specific, warm reply to the lead's actual message.\n- Ask at most one qualifying question and suggest a simple next step.\n- Never promise pricing, timelines, results, discounts, or legal terms.\n- Set needs_human true for pricing requests, custom or legal terms, complaints, spam, vendor pitches, or anything ambiguous.\n- Do not invent company facts, client names, or availability. Sign off as \"The team\".`;\n\nconst claudePrompt = `Lead intake payload:\\n${JSON.stringify({\n  name: lead.fullName || '',\n  email: lead.email || '',\n  phone: lead.phone || '',\n  source: lead.source || '',\n  message: lead.message || '',\n}, null, 2)}`;\n\nreturn [{\n  json: {\n    ...ctx,\n    contact_id: contactId,\n    ghl_created_new: Boolean(ctx.is_new_contact),\n    claude_system: claudeSystem,\n    claude_prompt: claudePrompt,\n  },\n}];"
+      }
+    },
+    {
+      "id": "38970f79-72ed-5ee0-9d9f-a70ea6db2081",
+      "name": "Anthropic Claude: Qualify & Draft",
+      "type": "@n8n/n8n-nodes-langchain.anthropic",
+      "typeVersion": 1,
+      "position": [
+        280,
+        500
+      ],
+      "parameters": {
+        "resource": "text",
+        "operation": "message",
+        "modelId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "claude-sonnet-4-5-20250929"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "={{ $json.claude_prompt }}",
+              "role": "user"
+            }
+          ]
+        },
+        "simplify": true,
+        "options": {
+          "system": "={{ $json.claude_system }}",
+          "maxTokens": 700,
+          "temperature": 0
+        }
+      },
+      "credentials": {
+        "anthropicApi": {
+          "id": "anthropic-api-key",
+          "name": "Anthropic API"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "onError": "continueErrorOutput",
+      "notes": "Native Anthropic node: Text \u00b7 Message, model claude-sonnet-4-5-20250929, strict JSON output."
+    },
+    {
+      "id": "2b861b03-8759-5d4b-a28e-7ad68e040ce8",
+      "name": "Parse AI Decision",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        560,
+        500
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const ctx = $('Build Claude Request').first().json;\nconst raw = $input.first().json || {};\nconst textPart = (Array.isArray(raw.content) ? raw.content : []).find((part) => part.type === 'text');\nconst text = textPart?.text || '';\n\nlet parsed = null;\nlet parseError = '';\ntry {\n  const start = text.indexOf('{');\n  const end = text.lastIndexOf('}');\n  if (start === -1 || end === -1) throw new Error('No JSON object in model output');\n  parsed = JSON.parse(text.slice(start, end + 1));\n} catch (err) {\n  parseError = err.message || 'Model output was not valid JSON';\n}\n\nconst rawScore = Number(parsed?.fit_score);\nconst fit_score = Number.isFinite(rawScore) ? Math.max(1, Math.min(5, rawScore)) : null;\nconst rawConfidence = Number(parsed?.confidence);\nconst confidence = Number.isFinite(rawConfidence) ? Math.max(0, Math.min(1, rawConfidence)) : 0;\nconst suggested_reply = String(parsed?.suggested_reply || '').trim().slice(0, 1400);\nconst intent = String(parsed?.intent || 'unclassified').trim().slice(0, 80) || 'unclassified';\nconst subjectRaw = String(parsed?.subject || '').trim().replace(/[\\r\\n]+/g, ' ').slice(0, 90);\nconst subject = subjectRaw || 'Quick reply to your enquiry';\n\nlet needs_human = parsed?.needs_human === true || Boolean(parseError) || !parsed;\nconst reason = String(parsed?.reason || parseError || 'AI could not classify this lead').trim().slice(0, 280);\nconst guardrail_flags = [];\nif (parseError) guardrail_flags.push('invalid_json');\nif (fit_score === null) { needs_human = true; guardrail_flags.push('missing_fit_score'); }\nif (confidence < 0.75) { needs_human = true; guardrail_flags.push('low_confidence'); }\nif (fit_score !== null && fit_score < 3) { needs_human = true; guardrail_flags.push('low_fit'); }\nconst risky = /\\b(guarantee|guaranteed|100%|refund|legal advice|sue|discount|free of charge)\\b/i.test(suggested_reply);\nif (risky) { needs_human = true; guardrail_flags.push('risky_claim'); }\nif (suggested_reply.length < 40) { needs_human = true; guardrail_flags.push('reply_too_short'); }\nif (!ctx.lead?.email) { needs_human = true; guardrail_flags.push('no_email_channel'); }\n\nconst can_auto_send = !needs_human && confidence >= 0.75 && fit_score !== null && fit_score >= 3 && !parseError;\nconst escapeHtml = (value) => String(value)\n  .replace(/&/g, '&amp;')\n  .replace(/</g, '&lt;')\n  .replace(/>/g, '&gt;');\nconst paragraphs = suggested_reply\n  .split(/\\n{2,}/)\n  .filter((part) => part.trim())\n  .map((part) => `<p>${escapeHtml(part).replace(/\\n/g, '<br>')}</p>`)\n  .join('');\n\nreturn [{\n  json: {\n    ...ctx,\n    decision: {\n      fit_score,\n      confidence,\n      intent,\n      needs_human,\n      can_auto_send,\n      reason,\n      subject,\n      suggested_reply,\n      parse_ok: !parseError,\n      guardrail_flags,\n    },\n    message_body: {\n      type: 'Email',\n      contactId: ctx.contact_id,\n      subject,\n      html: paragraphs,\n    },\n    contact_update_body: {\n      customFields: [\n        { key: 'lead_status', fieldValue: 'contacted' },\n        { key: 'ai_fit_score', fieldValue: fit_score === null ? '' : String(fit_score) },\n        { key: 'ai_qualification_summary', fieldValue: reason },\n        { key: 'ai_reply_draft', fieldValue: suggested_reply },\n        { key: 'last_ai_reply_at', fieldValue: new Date().toISOString() },\n      ],\n    },\n  },\n}];"
+      }
+    },
+    {
+      "id": "22b64720-9119-5650-8a6f-aed6be46d08d",
+      "name": "Auto-send approved?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        840,
+        500
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b6e02765",
+              "leftValue": "={{ String($json.decision.can_auto_send) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "ea3477a5-415a-504c-a2da-92836252d570",
+      "name": "Fallback: AI Failed",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        700
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const ctx = $('Build Claude Request').first().json;\nconst err = $input.first().json || {};\nconst message = err.error?.message || err.message || (typeof err.error === 'string' ? err.error : 'Claude request failed');\nreturn [{\n  json: {\n    ...ctx,\n    decision: {\n      fit_score: null,\n      confidence: 0,\n      intent: 'unclassified',\n      needs_human: true,\n      can_auto_send: false,\n      reason: `AI qualification unavailable: ${String(message).slice(0, 180)}`,\n      subject: 'New lead needs review',\n      suggested_reply: '',\n      parse_ok: false,\n      guardrail_flags: ['ai_error'],\n    },\n  },\n}];"
+      }
+    },
+    {
+      "id": "49389511-4fe1-511a-a3fd-ac91f13683c1",
+      "name": "Merge review paths",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [
+        840,
+        700
+      ],
+      "parameters": {
+        "mode": "append",
+        "numberInputs": 2
+      }
+    },
+    {
+      "id": "c5f0d868-3ebb-5e9e-91a8-6b10c11d9830",
+      "name": "GoHighLevel: Mark Review Needed",
+      "type": "n8n-nodes-base.highLevel",
+      "typeVersion": 2,
+      "position": [
+        1120,
+        700
+      ],
+      "parameters": {
+        "resource": "contact",
+        "operation": "update",
+        "contactId": "={{ $json.contact_id }}",
+        "updateFields": {
+          "customFields": {
+            "values": [
+              {
+                "fieldId": {
+                  "__rl": true,
+                  "mode": "id",
+                  "value": "REPLACE_WITH_GHL_STATUS_FIELD_ID"
+                },
+                "fieldValue": "needs_review"
+              },
+              {
+                "fieldId": {
+                  "__rl": true,
+                  "mode": "id",
+                  "value": "REPLACE_WITH_GHL_FIT_SCORE_FIELD_ID"
+                },
+                "fieldValue": "={{ $json.decision.fit_score === null ? '' : String($json.decision.fit_score) }}"
+              },
+              {
+                "fieldId": {
+                  "__rl": true,
+                  "mode": "id",
+                  "value": "REPLACE_WITH_GHL_SUMMARY_FIELD_ID"
+                },
+                "fieldValue": "={{ $json.decision.reason }}"
+              },
+              {
+                "fieldId": {
+                  "__rl": true,
+                  "mode": "id",
+                  "value": "REPLACE_WITH_GHL_DRAFT_FIELD_ID"
+                },
+                "fieldValue": "={{ $json.decision.suggested_reply || '' }}"
+              }
+            ]
+          }
+        }
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "notes": "Native HighLevel node: Contact \u00b7 Update. Marks the contact needs_review with the AI summary and draft."
+    },
+    {
+      "id": "49f225fd-3987-5175-9289-bc9da92f36c9",
+      "name": "GoHighLevel: Create Review Task",
+      "type": "n8n-nodes-base.highLevel",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        700
+      ],
+      "parameters": {
+        "resource": "task",
+        "operation": "create",
+        "contactId": "={{ $json.contact_id }}",
+        "title": "=Review AI reply: {{ $json.lead.fullName || $json.lead.email || 'new lead' }}",
+        "dueDate": "={{ $now.plus({ hours: 2 }).toISO() }}",
+        "completed": false,
+        "additionalFields": {
+          "body": "=Event: {{ $json.event_id }}\nScore: {{ $json.decision.fit_score }}\nConfidence: {{ $json.decision.confidence }}\nReason: {{ $json.decision.reason }}\nFlags: {{ ($json.decision.guardrail_flags || []).join(', ') }}\n\nDraft:\n{{ $json.decision.suggested_reply || '(no draft)' }}"
+        }
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "notes": "Native HighLevel node: Task \u00b7 Create."
+    },
+    {
+      "id": "78721124-c4dd-5587-8d7c-5afd10c2d859",
+      "name": "GoHighLevel: Send Initial Reply",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        500
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/conversations/messages",
+        "authentication": "predefinedCredentialType",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "v3"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.message_body) }}",
+        "nodeCredentialType": "highLevelOAuth2Api"
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "onError": "continueErrorOutput",
+      "notes": "GoHighLevel HTTP Request: this operation is not available in the native HighLevel node yet."
+    },
+    {
+      "id": "d8a39091-99ac-5b83-9b05-48936c1f05b9",
+      "name": "GoHighLevel: Log Initial Send",
+      "type": "n8n-nodes-base.highLevel",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        500
+      ],
+      "parameters": {
+        "resource": "contact",
+        "operation": "update",
+        "contactId": "={{ $('Parse AI Decision').first().json.contact_id }}",
+        "updateFields": {
+          "customFields": {
+            "values": [
+              {
+                "fieldId": {
+                  "__rl": true,
+                  "mode": "id",
+                  "value": "REPLACE_WITH_GHL_STATUS_FIELD_ID"
+                },
+                "fieldValue": "contacted"
+              },
+              {
+                "fieldId": {
+                  "__rl": true,
+                  "mode": "id",
+                  "value": "REPLACE_WITH_GHL_FIT_SCORE_FIELD_ID"
+                },
+                "fieldValue": "={{ $('Parse AI Decision').first().json.decision.fit_score === null ? '' : String($('Parse AI Decision').first().json.decision.fit_score) }}"
+              },
+              {
+                "fieldId": {
+                  "__rl": true,
+                  "mode": "id",
+                  "value": "REPLACE_WITH_GHL_SUMMARY_FIELD_ID"
+                },
+                "fieldValue": "={{ $('Parse AI Decision').first().json.decision.reason }}"
+              },
+              {
+                "fieldId": {
+                  "__rl": true,
+                  "mode": "id",
+                  "value": "REPLACE_WITH_GHL_DRAFT_FIELD_ID"
+                },
+                "fieldValue": "={{ $('Parse AI Decision').first().json.decision.suggested_reply || '' }}"
+              },
+              {
+                "fieldId": {
+                  "__rl": true,
+                  "mode": "id",
+                  "value": "REPLACE_WITH_GHL_LAST_REPLY_FIELD_ID"
+                },
+                "fieldValue": "={{ $now.toISO() }}"
+              }
+            ]
+          }
+        }
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "onError": "continueRegularOutput",
+      "notes": "Native HighLevel node: Contact \u00b7 Update. Logs the AI qualification and send time."
+    },
+    {
+      "id": "710d9587-f473-52c9-bdd4-4c2a7d7abef3",
+      "name": "Wait 2 Days",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "3878063f-5c59-5c8b-a5b4-36688274fb6c",
+      "position": [
+        1680,
+        500
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 2,
+        "unit": "days",
+        "options": {}
+      }
+    },
+    {
+      "id": "c04f0dc4-90d5-54ec-94c1-02c17159d48c",
+      "name": "GoHighLevel: Get Contact 1",
+      "type": "n8n-nodes-base.highLevel",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1080
+      ],
+      "parameters": {
+        "resource": "contact",
+        "operation": "get",
+        "contactId": "={{ $('Parse AI Decision').first().json.contact_id }}"
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "notes": "Native HighLevel node: Contact \u00b7 Get. Re-reads tags and DND before a follow-up send."
+    },
+    {
+      "id": "6228eec8-be9f-5c26-9fd4-c95320b2c9e7",
+      "name": "Check Follow-Up 1",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        1080
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const ctx = $('Parse AI Decision').first().json;\nconst raw = $input.first().json || {};\nconst contact = raw.contact || raw;\nconst tags = Array.isArray(contact.tags) ? contact.tags.map((tag) => String(tag).toLowerCase()) : [];\nconst BLOCKED = ['replied', 'unsubscribed', 'do-not-contact', 'do_not_contact', 'booked', 'customer', 'won', 'lost', 'human-review', 'nurture-complete'];\nconst blockedTag = BLOCKED.find((tag) => tags.includes(tag));\nconst dnd = contact.dnd === true || contact.dndSettings?.email?.status === 'active' || contact.dndSettings?.email?.status === 'permanent';\n\nlet eligibility_reason = 'eligible';\nlet eligible = true;\nif (blockedTag) {\n  eligible = false;\n  eligibility_reason = `blocked by tag: ${blockedTag}`;\n} else if (dnd) {\n  eligible = false;\n  eligibility_reason = 'contact is on do not disturb';\n} else if (!ctx.lead?.email) {\n  eligible = false;\n  eligibility_reason = 'no email channel';\n}\n\nconst firstName = contact.firstName || ctx.lead?.firstName || 'there';\nconst topic = ctx.decision?.intent && ctx.decision.intent !== 'unclassified'\n  ? ctx.decision.intent.replace(/[_-]+/g, ' ')\n  : 'your enquiry';\nconst emailText = `Hi ${firstName},\\n\\nJust circling back on ${topic}. If it is still useful, reply here with a good time for a quick call and I will take it from there.\\n\\nBest,\\nThe team`;\nconst escapeHtml = (value) => String(value)\n  .replace(/&/g, '&amp;')\n  .replace(/</g, '&lt;')\n  .replace(/>/g, '&gt;');\nconst paragraphs = emailText\n  .split(/\\n{2,}/)\n  .filter((part) => part.trim())\n  .map((part) => `<p>${escapeHtml(part).replace(/\\n/g, '<br>')}</p>`)\n  .join('');\n\nreturn [{\n  json: {\n    ...ctx,\n    contact_snapshot: { id: contact.id || ctx.contact_id, tags, dnd },\n    eligible,\n    eligibility_reason,\n    followup_message_body: {\n      type: 'Email',\n      contactId: ctx.contact_id,\n      subject: 'Following up on your enquiry',\n      html: paragraphs,\n    },\n  },\n}];"
+      }
+    },
+    {
+      "id": "2820ffd8-bf06-5288-a928-8de06bf62095",
+      "name": "Follow-Up 1 Eligible?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        1080
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "fcad79d3",
+              "leftValue": "={{ String($json.eligible) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "195fc985-4874-5af1-a6ce-e25f14e6dbdd",
+      "name": "Stop: No Follow-Up 1",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        840,
+        1280
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "ad4dfc0e-fbd1-5c96-a95a-4490394f6fd8",
+      "name": "GoHighLevel: Send Follow-Up 1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        840,
+        1080
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/conversations/messages",
+        "authentication": "predefinedCredentialType",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "v3"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.followup_message_body) }}",
+        "nodeCredentialType": "highLevelOAuth2Api"
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "onError": "continueErrorOutput",
+      "notes": "GoHighLevel HTTP Request: this operation is not available in the native HighLevel node yet."
+    },
+    {
+      "id": "1822a89f-b7f3-58d6-ba70-5bab5e571586",
+      "name": "GoHighLevel: Tag Follow-Up 1",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        1080
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/contacts/{{ $('Parse AI Decision').first().json.contact_id }}/tags",
+        "authentication": "predefinedCredentialType",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "v3"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"tags\":[\"followup-1-sent\"]}",
+        "nodeCredentialType": "highLevelOAuth2Api"
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "notes": "GoHighLevel HTTP Request: this operation is not available in the native HighLevel node yet."
+    },
+    {
+      "id": "021ccc56-fe1d-5681-b17b-694a9dc5ac85",
+      "name": "Wait 3 Days",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "webhookId": "0d298323-7235-53b7-ad78-40f9e58122c6",
+      "position": [
+        1400,
+        1080
+      ],
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 3,
+        "unit": "days",
+        "options": {}
+      }
+    },
+    {
+      "id": "e86409a8-762a-5fde-a888-09633d76d5dd",
+      "name": "GoHighLevel: Get Contact 2",
+      "type": "n8n-nodes-base.highLevel",
+      "typeVersion": 2,
+      "position": [
+        0,
+        1540
+      ],
+      "parameters": {
+        "resource": "contact",
+        "operation": "get",
+        "contactId": "={{ $('Parse AI Decision').first().json.contact_id }}"
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "notes": "Native HighLevel node: Contact \u00b7 Get. Re-reads tags and DND before a follow-up send."
+    },
+    {
+      "id": "d1dd39f1-ec99-5f94-9b2c-cf5c1857d6a5",
+      "name": "Check Follow-Up 2",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        1540
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const ctx = $('Parse AI Decision').first().json;\nconst raw = $input.first().json || {};\nconst contact = raw.contact || raw;\nconst tags = Array.isArray(contact.tags) ? contact.tags.map((tag) => String(tag).toLowerCase()) : [];\nconst BLOCKED = ['replied', 'unsubscribed', 'do-not-contact', 'do_not_contact', 'booked', 'customer', 'won', 'lost', 'human-review', 'nurture-complete'];\nconst blockedTag = BLOCKED.find((tag) => tags.includes(tag));\nconst dnd = contact.dnd === true || contact.dndSettings?.email?.status === 'active' || contact.dndSettings?.email?.status === 'permanent';\n\nlet eligibility_reason = 'eligible';\nlet eligible = true;\nif (blockedTag) {\n  eligible = false;\n  eligibility_reason = `blocked by tag: ${blockedTag}`;\n} else if (dnd) {\n  eligible = false;\n  eligibility_reason = 'contact is on do not disturb';\n} else if (!ctx.lead?.email) {\n  eligible = false;\n  eligibility_reason = 'no email channel';\n}\n\nconst firstName = contact.firstName || ctx.lead?.firstName || 'there';\nconst topic = ctx.decision?.intent && ctx.decision.intent !== 'unclassified'\n  ? ctx.decision.intent.replace(/[_-]+/g, ' ')\n  : 'your enquiry';\nconst emailText = `Hi ${firstName},\\n\\nLast note from me on ${topic}. If the timing is not right, no problem at all. If you would still like help, reply here and I will pick it up.\\n\\nBest,\\nThe team`;\nconst escapeHtml = (value) => String(value)\n  .replace(/&/g, '&amp;')\n  .replace(/</g, '&lt;')\n  .replace(/>/g, '&gt;');\nconst paragraphs = emailText\n  .split(/\\n{2,}/)\n  .filter((part) => part.trim())\n  .map((part) => `<p>${escapeHtml(part).replace(/\\n/g, '<br>')}</p>`)\n  .join('');\n\nreturn [{\n  json: {\n    ...ctx,\n    contact_snapshot: { id: contact.id || ctx.contact_id, tags, dnd },\n    eligible,\n    eligibility_reason,\n    followup_message_body: {\n      type: 'Email',\n      contactId: ctx.contact_id,\n      subject: 'One last follow-up',\n      html: paragraphs,\n    },\n  },\n}];"
+      }
+    },
+    {
+      "id": "6ab789e3-9e4a-5b25-a063-8daa24d13561",
+      "name": "Follow-Up 2 Eligible?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        1540
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "428d9018",
+              "leftValue": "={{ String($json.eligible) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "94c85c10-63b1-5c7f-a2e4-31f37e2b948a",
+      "name": "Stop: No Follow-Up 2",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        840,
+        1740
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "1d6c6f19-f2fe-5c8d-aa02-100e676ce2f4",
+      "name": "GoHighLevel: Send Follow-Up 2",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        840,
+        1540
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://services.leadconnectorhq.com/conversations/messages",
+        "authentication": "predefinedCredentialType",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "v3"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.followup_message_body) }}",
+        "nodeCredentialType": "highLevelOAuth2Api"
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "onError": "continueErrorOutput",
+      "notes": "GoHighLevel HTTP Request: this operation is not available in the native HighLevel node yet."
+    },
+    {
+      "id": "69b08ba4-b250-52cd-b83d-1a66d76b5bba",
+      "name": "GoHighLevel: Tag Nurture Complete",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        1120,
+        1540
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/contacts/{{ $('Parse AI Decision').first().json.contact_id }}/tags",
+        "authentication": "predefinedCredentialType",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "v3"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"tags\":[\"followup-2-sent\",\"nurture-complete\"]}",
+        "nodeCredentialType": "highLevelOAuth2Api"
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "notes": "GoHighLevel HTTP Request: this operation is not available in the native HighLevel node yet."
+    },
+    {
+      "id": "8aa21be7-b2fc-5856-bb1c-6d829f909d80",
+      "name": "GoHighLevel: Create Nurture Task",
+      "type": "n8n-nodes-base.highLevel",
+      "typeVersion": 2,
+      "position": [
+        1400,
+        1540
+      ],
+      "parameters": {
+        "resource": "task",
+        "operation": "create",
+        "contactId": "={{ $('Parse AI Decision').first().json.contact_id }}",
+        "title": "Review nurtured lead",
+        "dueDate": "={{ $now.plus({ days: 7 }).toISO() }}",
+        "completed": false,
+        "additionalFields": {
+          "body": "=Two follow-ups sent with no reply or opt-out tag. Lead: {{ $('Parse AI Decision').first().json.lead.fullName || $('Parse AI Decision').first().json.lead.email }}\nEvent: {{ $('Parse AI Decision').first().json.event_id }}\nIntent: {{ $('Parse AI Decision').first().json.decision.intent }}"
+        }
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "notes": "Native HighLevel node: Task \u00b7 Create."
+    },
+    {
+      "id": "d177a20f-df47-5b2d-bb4b-1f813090008d",
+      "name": "GoHighLevel: Create Manual Task",
+      "type": "n8n-nodes-base.highLevel",
+      "typeVersion": 2,
+      "position": [
+        1960,
+        1080
+      ],
+      "parameters": {
+        "resource": "task",
+        "operation": "create",
+        "contactId": "={{ $('Parse AI Decision').first().json.contact_id }}",
+        "title": "Manual follow-up needed",
+        "dueDate": "={{ $now.plus({ hours: 1 }).toISO() }}",
+        "completed": false,
+        "additionalFields": {
+          "body": "=Automated message failed after 3 attempts.\nLead: {{ $('Parse AI Decision').first().json.lead.fullName || $('Parse AI Decision').first().json.lead.email }}\nEvent: {{ $('Parse AI Decision').first().json.event_id }}\nDraft:\n{{ $('Parse AI Decision').first().json.decision.suggested_reply || '(no draft)' }}"
+        }
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "notes": "Native HighLevel node: Task \u00b7 Create."
+    },
+    {
+      "id": "8a584886-8fab-51a7-86bf-0501148b22a3",
+      "name": "Reply Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "webhookId": "be5ba17a-1d13-5bb8-b297-239143bab7cf",
+      "position": [
+        0,
+        2140
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "lead-followup-reply",
+        "authentication": "headerAuth",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "credentials": {
+        "httpHeaderAuth": {
+          "id": "lead-webhook-secret",
+          "name": "Lead Webhook Secret"
+        }
+      }
+    },
+    {
+      "id": "033e7955-c201-5c2d-8d94-7c4c523277f0",
+      "name": "Validate Reply",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        280,
+        2140
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const raw = $input.first().json;\nlet p = raw.body ?? raw;\nif (typeof p === 'string') {\n  try { p = JSON.parse(p); } catch { p = {}; }\n}\nif (!p || typeof p !== 'object') p = {};\nconst contactId = String(p.contact_id ?? p.contactId ?? '').trim();\nconst eventId = String(p.event_id ?? p.eventId ?? p.id ?? '').trim();\nconst errors = [];\nif (!contactId) errors.push('contact_id is required');\nif (!eventId) errors.push('event_id is required');\nreturn [{ json: { valid: errors.length === 0, errors, contact_id: contactId, event_id: eventId } }];"
+      }
+    },
+    {
+      "id": "07f342ed-1763-5fcc-b2fa-801b38216143",
+      "name": "Reply valid?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        560,
+        2140
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "e96a7855",
+              "leftValue": "={{ String($json.valid) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "5c8a17cb-69a4-5933-9f88-78fafeb0e196",
+      "name": "Respond 422 Reply",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        840,
+        2340
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'rejected', errors: $json.errors } }}",
+        "options": {
+          "responseCode": 422
+        }
+      }
+    },
+    {
+      "id": "f247aa13-80bc-5336-bb6e-83c44d9f8f4b",
+      "name": "GoHighLevel: Tag Reply Received",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        840,
+        2140
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "=https://services.leadconnectorhq.com/contacts/{{ $json.contact_id }}/tags",
+        "authentication": "predefinedCredentialType",
+        "options": {},
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Version",
+              "value": "v3"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\"tags\":[\"replied\"]}",
+        "nodeCredentialType": "highLevelOAuth2Api"
+      },
+      "credentials": {
+        "highLevelOAuth2Api": {
+          "id": "ghl-oauth2",
+          "name": "GoHighLevel OAuth2"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1500,
+      "notes": "GoHighLevel HTTP Request: this operation is not available in the native HighLevel node yet."
+    },
+    {
+      "id": "0041f9b4-5995-555a-9c08-edc73dbe7c1a",
+      "name": "Respond 200 Reply",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        1120,
+        2140
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ { status: 'reply_recorded', contact_id: $('Validate Reply').first().json.contact_id } }}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    }
+  ],
+  "connections": {
+    "Lead Intake Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate & Normalize",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate & Normalize": {
+      "main": [
+        [
+          {
+            "node": "Valid lead?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Valid lead?": {
+      "main": [
+        [
+          {
+            "node": "Build Lookup Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 422 Invalid",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Lookup Request": {
+      "main": [
+        [
+          {
+            "node": "GoHighLevel: Find Existing Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Duplicate & Build Upsert": {
+      "main": [
+        [
+          {
+            "node": "Duplicate event?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Duplicate event?": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Duplicate",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 202 Accepted",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "GoHighLevel: Upsert Contact",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Build Claude Request": {
+      "main": [
+        [
+          {
+            "node": "Anthropic Claude: Qualify & Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Parse AI Decision": {
+      "main": [
+        [
+          {
+            "node": "Auto-send approved?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Auto-send approved?": {
+      "main": [
+        [
+          {
+            "node": "GoHighLevel: Send Initial Reply",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Merge review paths",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Fallback: AI Failed": {
+      "main": [
+        [
+          {
+            "node": "Merge review paths",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge review paths": {
+      "main": [
+        [
+          {
+            "node": "GoHighLevel: Mark Review Needed",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "GoHighLevel: Create Review Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 2 Days": {
+      "main": [
+        [
+          {
+            "node": "GoHighLevel: Get Contact 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Follow-Up 1": {
+      "main": [
+        [
+          {
+            "node": "Follow-Up 1 Eligible?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow-Up 1 Eligible?": {
+      "main": [
+        [
+          {
+            "node": "GoHighLevel: Send Follow-Up 1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop: No Follow-Up 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait 3 Days": {
+      "main": [
+        [
+          {
+            "node": "GoHighLevel: Get Contact 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Follow-Up 2": {
+      "main": [
+        [
+          {
+            "node": "Follow-Up 2 Eligible?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Follow-Up 2 Eligible?": {
+      "main": [
+        [
+          {
+            "node": "GoHighLevel: Send Follow-Up 2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Stop: No Follow-Up 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply Webhook": {
+      "main": [
+        [
+          {
+            "node": "Validate Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Validate Reply": {
+      "main": [
+        [
+          {
+            "node": "Reply valid?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reply valid?": {
+      "main": [
+        [
+          {
+            "node": "GoHighLevel: Tag Reply Received",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond 422 Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GoHighLevel: Find Existing Contact": {
+      "main": [
+        [
+          {
+            "node": "Check Duplicate & Build Upsert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GoHighLevel: Upsert Contact": {
+      "main": [
+        [
+          {
+            "node": "Build Claude Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Claude: Qualify & Draft": {
+      "main": [
+        [
+          {
+            "node": "Parse AI Decision",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Fallback: AI Failed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GoHighLevel: Send Initial Reply": {
+      "main": [
+        [
+          {
+            "node": "GoHighLevel: Log Initial Send",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GoHighLevel: Create Manual Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GoHighLevel: Log Initial Send": {
+      "main": [
+        [
+          {
+            "node": "Wait 2 Days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GoHighLevel: Get Contact 1": {
+      "main": [
+        [
+          {
+            "node": "Check Follow-Up 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GoHighLevel: Send Follow-Up 1": {
+      "main": [
+        [
+          {
+            "node": "GoHighLevel: Tag Follow-Up 1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GoHighLevel: Create Manual Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GoHighLevel: Tag Follow-Up 1": {
+      "main": [
+        [
+          {
+            "node": "Wait 3 Days",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GoHighLevel: Get Contact 2": {
+      "main": [
+        [
+          {
+            "node": "Check Follow-Up 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GoHighLevel: Send Follow-Up 2": {
+      "main": [
+        [
+          {
+            "node": "GoHighLevel: Tag Nurture Complete",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "GoHighLevel: Create Manual Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GoHighLevel: Tag Nurture Complete": {
+      "main": [
+        [
+          {
+            "node": "GoHighLevel: Create Nurture Task",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GoHighLevel: Tag Reply Received": {
+      "main": [
+        [
+          {
+            "node": "Respond 200 Reply",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

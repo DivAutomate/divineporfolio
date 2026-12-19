@@ -586,6 +586,49 @@ main + .site-footer .container { border-top-color: transparent; }
 .mahoney-tools .ai-stack { margin-top: 0; }
 .mahoney-results p + p { margin-top: 16px; }
 
+/* Lead follow-up recovery sample build */
+.ai-case-study .lead-sample-note {
+  max-width: 680px;
+  margin-top: 20px;
+  padding: 12px 16px;
+  border-left: 3px solid var(--brand);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.ai-case-study .lead-sample-note strong { color: var(--foreground); }
+.lead-flow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  margin-top: 32px;
+  padding: 0;
+  list-style: none;
+  counter-reset: lead-step;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+.lead-flow li { padding: clamp(20px, 2.4vw, 28px); background: var(--background); counter-increment: lead-step; }
+.lead-flow li::before { content: counter(lead-step, decimal-leading-zero); display: block; margin-bottom: 20px; font: 500 12px/1 var(--font-mono); color: var(--muted); }
+.lead-flow h2 { margin-bottom: 8px; font-size: 19px; letter-spacing: -0.025em; }
+.ai-case-study .lead-flow p { color: var(--muted); font-size: 15px; }
+.lead-workflow { margin: 32px 0 0; }
+.lead-workflow img { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.lead-recovery-case-study .ai-metrics { margin-top: 24px; }
+.lead-test-table { margin-top: 24px; }
+.lead-download { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 32px; padding: 20px 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.lead-download-link { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: var(--foreground); color: var(--background); font-size: 14px; font-weight: 600; }
+.lead-download-link:hover { background: var(--brand); color: var(--background); }
+.ai-case-study .lead-download p { color: var(--muted); font-size: 14px; }
+.lead-setup { margin-top: 28px; padding: clamp(20px, 2.4vw, 28px); border-radius: var(--radius); background: var(--surface); }
+.lead-setup .ai-label { margin-bottom: 12px; }
+.lead-setup ul { display: grid; gap: 10px; padding-left: 20px; list-style: disc; }
+.lead-setup li::marker { color: var(--muted); }
+.ai-case-study .lead-setup li { color: var(--muted); font-size: 14.5px; line-height: 1.65; }
+.ai-case-study code { font-family: var(--font-mono); font-size: 0.9em; color: var(--foreground); }
+
 /* Lead generation layout */
 .windwire-section { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(20px, 5vw, 64px); }
 .windwire-example { padding: 16px 20px; border-left: 3px solid var(--brand); border-radius: 0 var(--radius) var(--radius) 0; background: var(--surface); font-size: 15px !important; }
@@ -793,7 +836,7 @@ html:has(.zoom-dialog[open]) { overflow: hidden; }
   .cta-meta { grid-template-columns: 1fr; gap: 20px; }
   .site-footer .container { flex-direction: column; align-items: flex-start; }
 
-  .ai-metrics, .ai-workflow-gallery, .ai-stack ul, .mahoney-implementation ol, .windwire-reply-list, .windwire-section, .mahoney-two-column { grid-template-columns: 1fr; }
+  .ai-metrics, .ai-workflow-gallery, .ai-stack ul, .mahoney-implementation ol, .lead-flow, .windwire-reply-list, .windwire-section, .mahoney-two-column { grid-template-columns: 1fr; }
   .ai-workflow-gallery.support-samples { gap: 16px; }
   .support-samples img { aspect-ratio: auto; }
   .mahoney-two-column { gap: 0; }
