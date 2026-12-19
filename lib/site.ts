@@ -95,6 +95,16 @@ export const projects: Project[] = [
     imageAlt: 'Illustration of an approved invoice moving through a workflow',
     href: '/case-study/invoice-automation',
   },
+  {
+    slug: 'lead-follow-up-recovery',
+    title: 'Lead Follow-Up Recovery',
+    category: 'Sample build · n8n, GoHighLevel & Claude',
+    description: 'A self-directed sample build from an Upwork brief: lead intake, CRM updates, AI-drafted replies, guardrails, timed follow-ups and failure handoffs in one n8n workflow.',
+    tags: ['n8n', 'GoHighLevel', 'Claude', 'Webhooks'],
+    image: '/images/covers/lead-followup-recovery.jpg',
+    imageAlt: 'Illustration of a lead card moving through a CRM, an email, a clock and a guardrail check',
+    href: '/case-study/lead-follow-up-recovery',
+  },
 ]
 
 export const services = [
